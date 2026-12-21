@@ -1,0 +1,1874 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D3000000000000000000106 /* Features/Signals/SymbolSignalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3000000000000000000107 /* Features/Signals/SymbolSignalView.swift */; };
+		0D3000000000000000000114 /* Features/Signals/SignalIntervalSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3000000000000000000115 /* Features/Signals/SignalIntervalSheet.swift */; };
+		0D3000000000000000000112 /* Features/Signals/SignalHistoryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3000000000000000000113 /* Features/Signals/SignalHistoryCard.swift */; };
+		0D30000000000000000A0114 /* Features/Signals/SignalPrincipleSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D30000000000000000A0115 /* Features/Signals/SignalPrincipleSection.swift */; };
+		0D30000000000000000A0112 /* Features/Signals/ActiveSignalCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D30000000000000000A0113 /* Features/Signals/ActiveSignalCard.swift */; };
+		0D3000000000000000000512 /* Features/Signals/WatchlistBuySignalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3000000000000000000513 /* Features/Signals/WatchlistBuySignalsView.swift */; };
+		0D3000000000000000000104 /* App/AppModel/AppModel+Signals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3000000000000000000105 /* App/AppModel/AppModel+Signals.swift */; };
+		0D3000000000000000000102 /* Services/VicuServer/VicuSignalsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3000000000000000000103 /* Services/VicuServer/VicuSignalsClient.swift */; };
+		0D3000000000000000000100 /* Models/Signals/SymbolSignal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3000000000000000000101 /* Models/Signals/SymbolSignal.swift */; };
+		0D3000000000000000000110 /* Models/Signals/SignalInterval.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3000000000000000000111 /* Models/Signals/SignalInterval.swift */; };
+		0A0000000000000000000101 /* VicuApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000201 /* VicuApp.swift */; };
+		0A0000000000000000000102 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000202 /* AppModel.swift */; };
+		0A0000000000000000000103 /* Models/Navigation/AppTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000203 /* Models/Navigation/AppTab.swift */; };
+		0A0000000000000000000104 /* Models/LoadState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000204 /* Models/LoadState.swift */; };
+		0A0000000000000000000105 /* Models/TradeEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000205 /* Models/TradeEnvironment.swift */; };
+		0A0F30000000000000000101 /* Services/Alpaca/Models/AlpacaAccountModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F30000000000000000102 /* Services/Alpaca/Models/AlpacaAccountModels.swift */; };
+		0A0F30000000000000000201 /* Services/Brokerage/Holding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F30000000000000000202 /* Services/Brokerage/Holding.swift */; };
+		0A0F30000000000000000301 /* Services/Alpaca/Models/AlpacaOrderModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F30000000000000000302 /* Services/Alpaca/Models/AlpacaOrderModels.swift */; };
+		0A0F30000000000000000401 /* Services/Alpaca/Models/AlpacaAssetModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F30000000000000000402 /* Services/Alpaca/Models/AlpacaAssetModels.swift */; };
+		0A0F30000000000000000501 /* Services/Alpaca/Models/AlpacaMarketModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F30000000000000000502 /* Services/Alpaca/Models/AlpacaMarketModels.swift */; };
+		0A0F30000000000000000601 /* Services/Alpaca/Models/AlpacaStockDataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F30000000000000000602 /* Services/Alpaca/Models/AlpacaStockDataModels.swift */; };
+		0A0F30000000000000000701 /* Services/Alpaca/Models/AlpacaOptionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F30000000000000000702 /* Services/Alpaca/Models/AlpacaOptionModels.swift */; };
+		0A0F30000000000000000801 /* Services/Alpaca/Models/AlpacaNewsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F30000000000000000802 /* Services/Alpaca/Models/AlpacaNewsModels.swift */; };
+		0A0F30000000000000000901 /* Services/Alpaca/Models/AlpacaPortfolioModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F30000000000000000902 /* Services/Alpaca/Models/AlpacaPortfolioModels.swift */; };
+		0A0000000000000000000108 /* Models/OrderDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000208 /* Models/OrderDraft.swift */; };
+		0A0000000000000000000113 /* Features/Home/HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000213 /* Features/Home/HomeView.swift */; };
+		0A0F90000000000000000101 /* Models/Portfolio/PortfolioIntelligence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F90000000000000000201 /* Models/Portfolio/PortfolioIntelligence.swift */; };
+		0A0F90000000000000000102 /* Services/Intelligence/PortfolioIntelligenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F90000000000000000202 /* Services/Intelligence/PortfolioIntelligenceService.swift */; };
+		0A0F90000000000000000103 /* Features/Home/HomeOverviewMetricsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F90000000000000000203 /* Features/Home/HomeOverviewMetricsCard.swift */; };
+		0C0F90000000000000000101 /* vicuTests/PortfolioIntelligenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0F90000000000000000201 /* PortfolioIntelligenceTests.swift */; };
+		0D2000000000000000000105 /* vicuTests/VicuAssistantTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D2000000000000000000205 /* VicuAssistantTests.swift */; };
+		0D100000000000000000010B /* vicuTests/InvestmentThemesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D100000000000000000020B /* InvestmentThemesTests.swift */; };
+		0D3000000000000000000116 /* vicuTests/SignalIntervalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3000000000000000000117 /* SignalIntervalTests.swift */; };
+		0D1000000000000000000704 /* vicuTests/ThemeShareTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000705 /* ThemeShareTests.swift */; };
+		0C0FA1000000000000000101 /* vicuTests/MarketSearchEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0FA1000000000000000201 /* MarketSearchEngineTests.swift */; };
+		0C0FA1999900000000000101 /* vicuTests/WatchlistsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0FA1999900000000000201 /* WatchlistsStoreTests.swift */; };
+		0C0FA10000000000000001B1 /* vicuTests/MarketSearchServerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0FA10000000000000002B1 /* MarketSearchServerTests.swift */; };
+		0C0FB1000000000000000101 /* vicuTests/AssetDetailStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0FB1000000000000000201 /* AssetDetailStoreTests.swift */; };
+		0A0FB0000000000000000101 /* Features/AssetDetail/Store/AssetDetailRealtimeBatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FB0000000000000000201 /* Features/AssetDetail/Store/AssetDetailRealtimeBatch.swift */; };
+		0A0FB0000000000000000102 /* Features/AssetDetail/Store/AssetDetailBarSeries.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FB0000000000000000202 /* Features/AssetDetail/Store/AssetDetailBarSeries.swift */; };
+		0A0FB0000000000000000103 /* Features/AssetDetail/Components/AssetDetailSharedComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FB0000000000000000203 /* Features/AssetDetail/Components/AssetDetailSharedComponents.swift */; };
+		0A0FB0000000000000000104 /* Features/AssetDetail/Components/AssetDetailChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FB0000000000000000204 /* Features/AssetDetail/Components/AssetDetailChrome.swift */; };
+		0A0FB0000000000000000105 /* Features/AssetDetail/Components/AssetDetailHeroAndChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FB0000000000000000205 /* Features/AssetDetail/Components/AssetDetailHeroAndChart.swift */; };
+		0A0FB0000000000000000106 /* Features/AssetDetail/Components/AssetDetailPanels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FB0000000000000000206 /* Features/AssetDetail/Components/AssetDetailPanels.swift */; };
+		0A0FB0000000000000000107 /* Features/AssetDetail/Navigation/InteractivePopGestureRestorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FB0000000000000000207 /* Features/AssetDetail/Navigation/InteractivePopGestureRestorer.swift */; };
+		0A0000000000000000000114 /* Features/Markets/MarketsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000214 /* Features/Markets/MarketsView.swift */; };
+		0D1000000000000000000101 /* Models/Markets/InvestmentTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000201 /* Models/Markets/InvestmentTheme.swift */; };
+		0D1000000000000000000102 /* Services/VicuServer/VicuThemeClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000202 /* Services/VicuServer/VicuThemeClient.swift */; };
+		0A0FA00000000000000001A2 /* Services/VicuServer/VicuCompanyClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FA00000000000000002A2 /* Services/VicuServer/VicuCompanyClient.swift */; };
+		0D100000000000000000010C /* Services/VicuServer/VicuMarketIntelligenceClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D100000000000000000020C /* Services/VicuServer/VicuMarketIntelligenceClient.swift */; };
+		0D1000000000000000000103 /* Services/Intelligence/MarketIntelligenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000203 /* Services/Intelligence/MarketIntelligenceService.swift */; };
+		0D1000000000000000000104 /* App/AppModel/AppModel+Themes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000204 /* App/AppModel/AppModel+Themes.swift */; };
+		0D1000000000000000000105 /* Features/Markets/Components/MarketDynamicsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000205 /* Features/Markets/Components/MarketDynamicsCard.swift */; };
+		0D1000000000000000000106 /* Features/Markets/Components/InvestmentThemesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000206 /* Features/Markets/Components/InvestmentThemesSection.swift */; };
+		0D1000000000000000000107 /* Features/Markets/Components/PortfolioThemeLensCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000207 /* Features/Markets/Components/PortfolioThemeLensCard.swift */; };
+		0D1000000000000000000108 /* Features/Markets/ThemesDirectoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000208 /* Features/Markets/ThemesDirectoryView.swift */; };
+		0D1000000000000000000109 /* Features/Markets/ThemeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000209 /* Features/Markets/ThemeDetailView.swift */; };
+		0D2000000000000000000101 /* Models/Assistant/AssistantModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D2000000000000000000201 /* Models/Assistant/AssistantModels.swift */; };
+		0D2000000000000000000102 /* Services/VicuServer/VicuAssistantClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D2000000000000000000202 /* Services/VicuServer/VicuAssistantClient.swift */; };
+		0D2000000000000000000103 /* Features/Assistant/AssistantStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D2000000000000000000203 /* Features/Assistant/AssistantStore.swift */; };
+		0D2000000000000000000104 /* Features/Assistant/VicuAssistantSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D2000000000000000000204 /* Features/Assistant/VicuAssistantSheet.swift */; };
+		0D1000000000000000000300 /* Features/Markets/ThemeBriefDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000301 /* Features/Markets/ThemeBriefDetailView.swift */; };
+		0D1000000000000000000702 /* DesignSystem/Charts/Treemap/SquarifiedTreemapLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000703 /* DesignSystem/Charts/Treemap/SquarifiedTreemapLayout.swift */; };
+		0D1000000000000000000700 /* Features/Markets/ThemeShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000701 /* Features/Markets/ThemeShareSheet.swift */; };
+		0D1000000000000000000500 /* Features/Markets/MarketDynamicsDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000501 /* Features/Markets/MarketDynamicsDetailView.swift */; };
+		0D1000000000000000000600 /* Features/Markets/MarketTemperatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000601 /* Features/Markets/MarketTemperatureView.swift */; };
+		0D1000000000000000000400 /* Models/Markets/StockInsight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000401 /* Models/Markets/StockInsight.swift */; };
+		0D1000000000000000000402 /* Features/AssetDetail/Components/AssetInsightPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000403 /* Features/AssetDetail/Components/AssetInsightPanel.swift */; };
+		0D1000000000000000000404 /* Features/AssetDetail/StockInsightDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1000000000000000000405 /* Features/AssetDetail/StockInsightDetailView.swift */; };
+		0A0F60000000000000000103 /* Features/Markets/MarketIndexProxyPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F60000000000000000203 /* Features/Markets/MarketIndexProxyPanel.swift */; };
+		0A0FA0000000000000000101 /* Features/Search/MarketSearchEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FA0000000000000000201 /* Features/Search/MarketSearchEngine.swift */; };
+		0A0FA0000000000000000102 /* Features/Search/MarketSearchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FA0000000000000000202 /* Features/Search/MarketSearchStore.swift */; };
+		0A0FA0000000000000000103 /* Features/Search/MarketSearchComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FA0000000000000000203 /* Features/Search/MarketSearchComponents.swift */; };
+		0A0FA0000000000000000104 /* Features/Search/MarketSearchResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FA0000000000000000204 /* Features/Search/MarketSearchResultsView.swift */; };
+		0A0FA00000000000000001A1 /* Features/Search/MarketSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0FA00000000000000002A1 /* Features/Search/MarketSearchView.swift */; };
+		0A0000000000000000000115 /* Features/Trade/TradeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000215 /* Features/Trade/TradeView.swift */; };
+		0A0000000000000000000116 /* Features/Orders/OrdersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000216 /* Features/Orders/OrdersView.swift */; };
+		0ADE70000000000000000100 /* DevToolkit/DevToolkitModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000200 /* DevToolkit/DevToolkitModels.swift */; };
+		0ADE70000000000000000101 /* DevToolkit/DevToolkitStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000201 /* DevToolkit/DevToolkitStore.swift */; };
+		0ADE70000000000000000102 /* DevToolkit/DevToolkitWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000202 /* DevToolkit/DevToolkitWindow.swift */; };
+		0ADE70000000000000000103 /* DevToolkit/DevToolkitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000203 /* DevToolkit/DevToolkitView.swift */; };
+		0ADE70000000000000000104 /* DevToolkit/DevToolkitLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000204 /* DevToolkit/DevToolkitLogin.swift */; };
+		0ADE70000000000000000105 /* DevToolkit/DevToolkitEndpoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000205 /* DevToolkit/DevToolkitEndpoints.swift */; };
+		0ADE70000000000000000106 /* DevToolkit/DevToolkitHeaders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000206 /* DevToolkit/DevToolkitHeaders.swift */; };
+		0ADE70000000000000000107 /* DevToolkit/DevToolkitUnlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000207 /* DevToolkit/DevToolkitUnlock.swift */; };
+		0ADE70000000000000000108 /* DevToolkit/DevToolkitAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000208 /* DevToolkit/DevToolkitAccess.swift */; };
+		0ADE70000000000000000110 /* Diagnostics/DiagnosticsCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000210 /* Diagnostics/DiagnosticsCenter.swift */; };
+		0ADE70000000000000000111 /* Diagnostics/AppDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000211 /* Diagnostics/AppDiagnostics.swift */; };
+		0ADE70000000000000000112 /* Diagnostics/DiagnosticsSectionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000212 /* Diagnostics/DiagnosticsSectionsView.swift */; };
+		0A0000000000000000000118 /* Features/Brokerage/BrokerSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000218 /* Features/Brokerage/BrokerSettingsView.swift */; };
+		0A0000000000000000000119 /* Shared/Utilities/AppFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000219 /* Shared/Utilities/AppFormatting.swift */; };
+		0A0000000000000000000120 /* Resources/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000220 /* Resources/Assets.xcassets */; };
+		0B0000000000000000000120 /* Resources/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000220 /* Resources/Assets.xcassets */; };
+		0A0000000000000000000121 /* DesignSystem/AppTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000221 /* DesignSystem/AppTypography.swift */; };
+		0A0F70000000000000000101 /* Models/Caching/OptionDataCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F70000000000000000201 /* Models/Caching/OptionDataCache.swift */; };
+		0A0F70000000000000000102 /* Models/Caching/SearchDataCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F70000000000000000202 /* Models/Caching/SearchDataCache.swift */; };
+		0A0F70000000000000000103 /* Models/Caching/MarketAssetCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F70000000000000000203 /* Models/Caching/MarketAssetCache.swift */; };
+		0A0F70000000000000000104 /* Models/Caching/NewsDataCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F70000000000000000204 /* Models/Caching/NewsDataCache.swift */; };
+		0A0000000000000000000122 /* DesignSystem/AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000222 /* DesignSystem/AppTheme.swift */; };
+		0A0000000000000000000123 /* DesignSystem/Components/AppSectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000223 /* DesignSystem/Components/AppSectionHeader.swift */; };
+		0A0000000000000000000124 /* DesignSystem/Components/AppMetricRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000224 /* DesignSystem/Components/AppMetricRow.swift */; };
+		0A0000000000000000000125 /* DesignSystem/Components/AppFilterChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000225 /* DesignSystem/Components/AppFilterChip.swift */; };
+		0A0000000000000000000126 /* Localization/L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000226 /* Localization/L10n.swift */; };
+		0A0000000000000000000127 /* Resources/Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000227 /* Resources/Localizable.xcstrings */; };
+		0A0000000000000000000128 /* Services/API/APIRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000228 /* Services/API/APIRequest.swift */; };
+		0A0000000000000000000129 /* Services/API/APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000229 /* Services/API/APIClient.swift */; };
+		0A0000000000000000000130 /* Services/App/AppServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000230 /* Services/App/AppServices.swift */; };
+		0AF100000000000000000101 /* Services/API/APIPaths.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF100000000000000000201 /* Services/API/APIPaths.swift */; };
+		0AF400000000000000000101 /* Services/Configuration/AppConfigurationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF400000000000000000201 /* Services/Configuration/AppConfigurationStore.swift */; };
+		0AF400000000000000000103 /* Services/Persistence/SQLiteDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF400000000000000000203 /* Services/Persistence/SQLiteDatabase.swift */; };
+		0AF200000000000000000101 /* Services/PageServices/HomeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF200000000000000000201 /* Services/PageServices/HomeService.swift */; };
+		0AF200000000000000000102 /* Services/PageServices/PortfolioService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF200000000000000000202 /* Services/PageServices/PortfolioService.swift */; };
+		0AF200000000000000000103 /* Services/PageServices/OrdersService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF200000000000000000203 /* Services/PageServices/OrdersService.swift */; };
+		0AF200000000000000000104 /* Services/PageServices/TradeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF200000000000000000204 /* Services/PageServices/TradeService.swift */; };
+		0AF200000000000000000105 /* Services/PageServices/MarketsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF200000000000000000205 /* Services/PageServices/MarketsService.swift */; };
+		0AF200000000000000000106 /* Services/PageServices/WatchlistsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF200000000000000000206 /* Services/PageServices/WatchlistsService.swift */; };
+		0A0000000000000000000132 /* Features/Home/HomeHeroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000232 /* Features/Home/HomeHeroView.swift */; };
+		0A0000000000000000000133 /* Features/Home/AccountMetricsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000233 /* Features/Home/AccountMetricsView.swift */; };
+		0A0000000000000000000135 /* Models/Portfolio/PortfolioState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000235 /* Models/Portfolio/PortfolioState.swift */; };
+		0A0000000000000000000136 /* Services/API/APIInterceptors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000236 /* Services/API/APIInterceptors.swift */; };
+		0A0000000000000000000146 /* Shared/Layouts/BasicLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000246 /* Shared/Layouts/BasicLayout.swift */; };
+		0A0000000000000000000147 /* Features/More/MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000247 /* Features/More/MoreView.swift */; };
+		0A0000000000000000000148 /* Models/AppearanceMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000248 /* Models/AppearanceMode.swift */; };
+		0A0000000000000000000149 /* Features/Settings/SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000249 /* Features/Settings/SettingsView.swift */; };
+		0A0000000000000000000150 /* DesignSystem/AppIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000250 /* DesignSystem/AppIcon.swift */; };
+		0A0F60000000000000000101 /* DesignSystem/AppImagePipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F60000000000000000201 /* DesignSystem/AppImagePipeline.swift */; };
+		0A0F6000000000000000A101 /* DesignSystem/SymbolBrandColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F6000000000000000A201 /* DesignSystem/SymbolBrandColor.swift */; };
+		0A0F6000000000000000B103 /* Features/Home/PortfolioAnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F6000000000000000B203 /* Features/Home/PortfolioAnalysisView.swift */; };
+		0A0F6000000000000000B102 /* Features/Home/HomeAnalysisCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F6000000000000000B202 /* Features/Home/HomeAnalysisCard.swift */; };
+		0A0F6000000000000000B101 /* Features/Home/HomeHoldingsRingCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F6000000000000000B201 /* Features/Home/HomeHoldingsRingCard.swift */; };
+		0A0000000000000000000151 /* Models/AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000251 /* Models/AppLanguage.swift */; };
+		0A0000000000000000000160 /* Features/Home/AccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000260 /* Features/Home/AccountView.swift */; };
+		0A0000000000000000000161 /* DesignSystem/Components/AppAccountAvatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000261 /* DesignSystem/Components/AppAccountAvatar.swift */; };
+		0A0000000000000000000162 /* Features/Home/HomeAccountPolling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000262 /* Features/Home/HomeAccountPolling.swift */; };
+		0A0000000000000000000163 /* Shared/Reactive/RxPolling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000263 /* Shared/Reactive/RxPolling.swift */; };
+		0A0000000000000000000164 /* Features/Home/RecentOrdersSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000264 /* Features/Home/RecentOrdersSummaryView.swift */; };
+		0A0000000000000000000165 /* Features/Orders/OrderSummaryListCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000265 /* Features/Orders/OrderSummaryListCard.swift */; };
+		3F57D0BD0939F340C8749098 /* Features/Orders/OrderStrategyViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756B25DA56FB755F45E01B41 /* Features/Orders/OrderStrategyViews.swift */; };
+		0A0000000000000000000166 /* Features/Orders/OrdersFilterState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000266 /* Features/Orders/OrdersFilterState.swift */; };
+		0A0000000000000000000167 /* Features/Orders/OrdersFilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000267 /* Features/Orders/OrdersFilterSheet.swift */; };
+		0A0000000000000000000168 /* Features/Home/AccountActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000268 /* Features/Home/AccountActivityView.swift */; };
+		0A0000000000000000000170 /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 0A0000000000000000000270 /* RxSwift */; };
+		0A0F40000000000000000171 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = 0A0F40000000000000000271 /* Nuke */; };
+		0A0F40000000000000000172 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 0A0F40000000000000000272 /* NukeUI */; };
+		0A0000000000000000000181 /* Services/Alpaca/AlpacaRealtimeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000281 /* Services/Alpaca/AlpacaRealtimeModels.swift */; };
+		0A0000000000000000000183 /* Features/AssetDetail/AssetDetailStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000283 /* Features/AssetDetail/AssetDetailStore.swift */; };
+		0A0F60000000000000000102 /* Features/AssetDetail/AssetDetailServicing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F60000000000000000202 /* Features/AssetDetail/AssetDetailServicing.swift */; };
+		0A0000000000000000000184 /* Features/AssetDetail/AssetDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000284 /* Features/AssetDetail/AssetDetailView.swift */; };
+		0A0000000000000000000185 /* DesignSystem/Components/SymbolLogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000285 /* DesignSystem/Components/SymbolLogoView.swift */; };
+		0A0000000000000000000186 /* Features/AssetDetail/AssetDetailChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000286 /* Features/AssetDetail/AssetDetailChart.swift */; };
+		0A0000000000000000000187 /* Features/Trade/TradeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000287 /* Features/Trade/TradeStore.swift */; };
+		0A0000000000000000000190 /* Features/Orders/OrderDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000290 /* Features/Orders/OrderDetailView.swift */; };
+		0A0000000000000000000191 /* DesignSystem/Components/AppCopyableIdentifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000291 /* DesignSystem/Components/AppCopyableIdentifier.swift */; };
+		0A0000000000000000000192 /* DesignSystem/Components/MarketSessionTimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000292 /* DesignSystem/Components/MarketSessionTimelineView.swift */; };
+		0A0000000000000000000193 /* Features/Markets/Skeletons/MarketsSkeletons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000293 /* Features/Markets/Skeletons/MarketsSkeletons.swift */; };
+		0A0000000000000000000194 /* DesignSystem/Components/AppPriceText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000294 /* DesignSystem/Components/AppPriceText.swift */; };
+		0A0000000000000000000195 /* DesignSystem/Components/AppRangePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000295 /* DesignSystem/Components/AppRangePicker.swift */; };
+		0A0000000000000000000196 /* DesignSystem/Components/AppToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000296 /* DesignSystem/Components/AppToast.swift */; };
+		0A0000000000000000000197 /* DesignSystem/Components/AppEmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000297 /* DesignSystem/Components/AppEmptyStateView.swift */; };
+		0A0000000000000000000199 /* Features/AssetDetail/AssetLevelOneBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000299 /* Features/AssetDetail/AssetLevelOneBook.swift */; };
+		0A00000000000000000001A0 /* Features/AssetDetail/AssetPositionShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002A0 /* Features/AssetDetail/AssetPositionShareSheet.swift */; };
+		0A00000000000000000001A1 /* Features/AssetDetail/AssetShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002A1 /* Features/AssetDetail/AssetShareSheet.swift */; };
+		0A00000000000000000001A2 /* Features/AssetDetail/AssetShareSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002A2 /* Features/AssetDetail/AssetShareSupport.swift */; };
+		0A00000000000000000001B0 /* Features/Positions/PositionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002B0 /* Features/Positions/PositionDetailView.swift */; };
+		0A00000000000000000001B1 /* Features/Positions/PositionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002B1 /* Features/Positions/PositionsView.swift */; };
+		0AF5A00000000000000001A1 /* Models/Options/OptionStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF5A00000000000000002A1 /* Models/Options/OptionStrategy.swift */; };
+		0AF5A00000000000000001A2 /* Features/Positions/OptionStrategySupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF5A00000000000000002A2 /* Features/Positions/OptionStrategySupport.swift */; };
+		0AF5A00000000000000001A3 /* Features/Positions/OptionStrategyDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF5A00000000000000002A3 /* Features/Positions/OptionStrategyDetailView.swift */; };
+		0AF5A0000000000000000AB1 /* Features/Positions/OptionStrategyShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF5A0000000000000000AB2 /* Features/Positions/OptionStrategyShareSheet.swift */; };
+		0A00000000000000000001B2 /* Features/Positions/PositionCategorySupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002B2 /* Features/Positions/PositionCategorySupport.swift */; };
+		0A00000000000000000001B3 /* Features/Positions/PositionsShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002B3 /* Features/Positions/PositionsShareSheet.swift */; };
+		0A00000000000000000001C1 /* Shared/Utilities/ErrorCancellation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002C1 /* Shared/Utilities/ErrorCancellation.swift */; };
+		0A00000000000000000001C2 /* DesignSystem/Components/AppInfiniteScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002C2 /* DesignSystem/Components/AppInfiniteScrollView.swift */; };
+		0A00000000000000000001D0 /* Features/Trade/TradeOrderConfirmationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002D0 /* Features/Trade/TradeOrderConfirmationSheet.swift */; };
+		0A00000000000000000001D2 /* DesignSystem/Components/HoldToConfirmButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002D2 /* DesignSystem/Components/HoldToConfirmButton.swift */; };
+		0A0F8000000000000000010F /* DesignSystem/Components/AppConfirmationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F8000000000000000020F /* DesignSystem/Components/AppConfirmationSheet.swift */; };
+		0C0000000000000000000101 /* PageCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0000000000000000000201 /* PageCacheTests.swift */; };
+		0C000000000000000000A101 /* SymbolBrandColorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C000000000000000000A201 /* SymbolBrandColorTests.swift */; };
+		0C000000000000000000B101 /* HomeHoldingsSegmentsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C000000000000000000B201 /* HomeHoldingsSegmentsTests.swift */; };
+		0C0000000000000000000102 /* AssetPositionSharePerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0000000000000000000202 /* AssetPositionSharePerformanceTests.swift */; };
+		0C0F60000000000000000103 /* OrderDraftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0F60000000000000000203 /* OrderDraftTests.swift */; };
+		0A00000000000000000001D3 /* Features/AssetDetail/Skeletons/AssetSkeletons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002D3 /* Features/AssetDetail/Skeletons/AssetSkeletons.swift */; };
+		0A00000000000000000001D4 /* Features/Home/Skeletons/HomeSkeletons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002D4 /* Features/Home/Skeletons/HomeSkeletons.swift */; };
+		0A00000000000000000001E0 /* Features/AssetDetail/AssetNewsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002E0 /* Features/AssetDetail/AssetNewsSheet.swift */; };
+		0A00000000000000000001E1 /* Features/AssetDetail/AssetOptionsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002E1 /* Features/AssetDetail/AssetOptionsSheet.swift */; };
+		0A00000000000000000001E2 /* Features/AssetDetail/AssetOptionsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002E2 /* Features/AssetDetail/AssetOptionsStore.swift */; };
+		0A00000000000000000001E3 /* Features/AssetDetail/AssetOptionsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002E3 /* Features/AssetDetail/AssetOptionsModels.swift */; };
+		0A00000000000000000001E4 /* Features/OptionDetail/OptionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002E4 /* Features/OptionDetail/OptionDetailView.swift */; };
+		0A00000000000000000001E5 /* Features/OptionDetail/OptionDetailStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002E5 /* Features/OptionDetail/OptionDetailStore.swift */; };
+		0A00000000000000000001E6 /* Features/OptionDetail/OptionDetailModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002E6 /* Features/OptionDetail/OptionDetailModels.swift */; };
+		0A00000000000000000001E7 /* Features/OptionDetail/OptionTradeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002E7 /* Features/OptionDetail/OptionTradeView.swift */; };
+		0B7A00000000000000000001 /* Services/Notifications/NotificationSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6A00000000000000000001 /* Services/Notifications/NotificationSettings.swift */; };
+		0B7A00000000000000000002 /* Services/Notifications/NotificationPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6A00000000000000000002 /* Services/Notifications/NotificationPolicy.swift */; };
+		0B7A00000000000000000003 /* Services/Notifications/NotificationPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6A00000000000000000003 /* Services/Notifications/NotificationPresentation.swift */; };
+		0B7A00000000000000000004 /* Services/Notifications/NotificationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6A00000000000000000004 /* Services/Notifications/NotificationCoordinator.swift */; };
+		0B7A00000000000000000005 /* Features/Notifications/NotificationPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6A00000000000000000005 /* Features/Notifications/NotificationPreviewView.swift */; };
+		0B7A00000000000000000006 /* vicuTests/NotificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6A00000000000000000006 /* vicuTests/NotificationTests.swift */; };
+		0A00000000000000000001F4 /* Features/Notifications/NotificationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002F4 /* Features/Notifications/NotificationSettingsView.swift */; };
+		0A00000000000000000001F5 /* Models/Credentials/CredentialModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002F5 /* Models/Credentials/CredentialModels.swift */; };
+		0A00000000000000000001F6 /* Models/Caching/AppModelCacheKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002F6 /* Models/Caching/AppModelCacheKeys.swift */; };
+		0A00000000000000000001F7 /* AppModel+Navigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002F7 /* AppModel+Navigation.swift */; };
+		0A00000000000000000001F8 /* AppModel+Credentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002F8 /* AppModel+Credentials.swift */; };
+		0A00000000000000000001F9 /* AppModel+Portfolio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002F9 /* AppModel+Portfolio.swift */; };
+		0A00000000000000000001FA /* AppModel+Markets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002FA /* AppModel+Markets.swift */; };
+		0A00000000000000000001FB /* AppModel+Realtime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002FB /* AppModel+Realtime.swift */; };
+		0A00000000000000000001FC /* AppModel+Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002FC /* AppModel+Utilities.swift */; };
+		0A7777777777777777777701 /* AppModel+Watchlists.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A7777777777777777777801 /* AppModel+Watchlists.swift */; };
+		0A7777777777777777777702 /* Features/Watchlists/WatchlistsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A7777777777777777777802 /* Features/Watchlists/WatchlistsStore.swift */; };
+		0A7777777777777777777703 /* Features/Watchlists/WatchlistsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A7777777777777777777803 /* Features/Watchlists/WatchlistsView.swift */; };
+		0A7777777777777777777704 /* Features/Watchlists/Skeletons/WatchlistsSkeletons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A7777777777777777777804 /* Features/Watchlists/Skeletons/WatchlistsSkeletons.swift */; };
+		0A7777777777777777777705 /* Features/OptionDetail/Skeletons/OptionDetailSkeletons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A7777777777777777777805 /* Features/OptionDetail/Skeletons/OptionDetailSkeletons.swift */; };
+		0A00000000000000000001FD /* Models/Orders/OrdersListRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002FD /* Models/Orders/OrdersListRequest.swift */; };
+		02DAF9454BAC9D15D1CA93E7 /* Models/Orders/OrderOptionStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6060B4D116F79737A0B19D02 /* Models/Orders/OrderOptionStrategy.swift */; };
+		0A00000000000000000001FE /* Models/Trade/TradeSubmitResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002FE /* Models/Trade/TradeSubmitResult.swift */; };
+		0A00000000000000000001FF /* Shared/Utilities/APIClientError+Authentication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A00000000000000000002FF /* Shared/Utilities/APIClientError+Authentication.swift */; };
+		0A90A90A90A90A90A90A9001 /* DesignSystem/Components/QuoteSizeRatioBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A90A90A90A90A90A90A9002 /* DesignSystem/Components/QuoteSizeRatioBar.swift */; };
+		0A90A90A90A90A90A90A9011 /* DesignSystem/Components/OrderPriceEditorCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A90A90A90A90A90A90A9012 /* DesignSystem/Components/OrderPriceEditorCard.swift */; };
+		0A90A90A90A90A90A90A9013 /* Features/Orders/OrderModificationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A90A90A90A90A90A90A9014 /* Features/Orders/OrderModificationSheet.swift */; };
+		0A91A91A91A91A91A91A9101 /* DesignSystem/Components/AppMarqueeText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A91A91A91A91A91A91A9102 /* DesignSystem/Components/AppMarqueeText.swift */; };
+		0A92A92A92A92A92A92A9201 /* DesignSystem/Components/AppScreenHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A92A92A92A92A92A92A9202 /* DesignSystem/Components/AppScreenHeader.swift */; };
+		0A93A93A93A93A93A93A9301 /* DesignSystem/Components/AppSettingsComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A93A93A93A93A93A93A9302 /* DesignSystem/Components/AppSettingsComponents.swift */; };
+		0A0F80000000000000000101 /* DesignSystem/Charts/Models/FinancialChartModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F80000000000000000201 /* DesignSystem/Charts/Models/FinancialChartModels.swift */; };
+		0A0F80000000000000000102 /* DesignSystem/Charts/Engine/FinancialChartYAxisSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F80000000000000000202 /* DesignSystem/Charts/Engine/FinancialChartYAxisSolver.swift */; };
+		0A0F80000000000000000103 /* DesignSystem/Charts/Engine/FinancialChartCoordinateSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F80000000000000000203 /* DesignSystem/Charts/Engine/FinancialChartCoordinateSystem.swift */; };
+		0A0F80000000000000000104 /* DesignSystem/Charts/Engine/FinancialChartDownsampler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F80000000000000000204 /* DesignSystem/Charts/Engine/FinancialChartDownsampler.swift */; };
+		0A0F80000000000000000105 /* DesignSystem/Charts/Engine/FinancialChartViewport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F80000000000000000205 /* DesignSystem/Charts/Engine/FinancialChartViewport.swift */; };
+		0A0F80000000000000000106 /* DesignSystem/Charts/Rendering/FinancialChartPathBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F80000000000000000206 /* DesignSystem/Charts/Rendering/FinancialChartPathBuilder.swift */; };
+		0A0F80000000000000000107 /* DesignSystem/Charts/Rendering/FinancialChartBaseCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F80000000000000000207 /* DesignSystem/Charts/Rendering/FinancialChartBaseCanvas.swift */; };
+		0A0F80000000000000000108 /* DesignSystem/Charts/Rendering/FinancialChartCrosshairOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F80000000000000000208 /* DesignSystem/Charts/Rendering/FinancialChartCrosshairOverlay.swift */; };
+		0A0F8000000000000000010C /* DesignSystem/Charts/Rendering/FinancialChartMorphCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F8000000000000000020C /* DesignSystem/Charts/Rendering/FinancialChartMorphCanvas.swift */; };
+		0A0F80000000000000000109 /* DesignSystem/Charts/Interaction/FinancialChartGestureOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F80000000000000000209 /* DesignSystem/Charts/Interaction/FinancialChartGestureOverlay.swift */; };
+		0A0F8000000000000000010A /* DesignSystem/Charts/Views/FinancialChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F8000000000000000020A /* DesignSystem/Charts/Views/FinancialChartView.swift */; };
+		0A0F8000000000000000010D /* DesignSystem/Charts/Options/OptionPayoffModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F8000000000000000020D /* DesignSystem/Charts/Options/OptionPayoffModel.swift */; };
+		0A0F8000000000000000010E /* DesignSystem/Charts/Options/OptionPayoffChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F8000000000000000020E /* DesignSystem/Charts/Options/OptionPayoffChartView.swift */; };
+		0A0F8000000000000000010B /* Features/AssetDetail/Chart/AssetIntradaySessionMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F8000000000000000020B /* Features/AssetDetail/Chart/AssetIntradaySessionMapper.swift */; };
+		0A0F80000000000000000110 /* DesignSystem/Charts/Engine/FinancialChartTradeMarkerLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F80000000000000000210 /* DesignSystem/Charts/Engine/FinancialChartTradeMarkerLayout.swift */; };
+		0A0F80000000000000000111 /* DesignSystem/Charts/Rendering/FinancialChartTradeMarkerRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F80000000000000000211 /* DesignSystem/Charts/Rendering/FinancialChartTradeMarkerRenderer.swift */; };
+		0A0F80000000000000000112 /* Features/AssetDetail/Chart/AssetTradeMarkerMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A0F80000000000000000212 /* Features/AssetDetail/Chart/AssetTradeMarkerMapper.swift */; };
+		0D3000000000000000000108 /* Features/AssetDetail/Chart/AssetSignalMarkerMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3000000000000000000109 /* Features/AssetDetail/Chart/AssetSignalMarkerMapper.swift */; };
+		0C0F80000000000000000101 /* vicuTests/FinancialChartEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0F80000000000000000201 /* FinancialChartEngineTests.swift */; };
+		0AC0000000000000000C0002 /* Resources/AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 0AC0000000000000000C0001 /* Resources/AppIcon.icon */; };
+		0AC0000000000000000C0006 /* Resources/AppIconDev.icon in Resources */ = {isa = PBXBuildFile; fileRef = 0AC0000000000000000C0005 /* Resources/AppIconDev.icon */; };
+		0AC0000000000000000C0004 /* Resources/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0AC0000000000000000C0003 /* Resources/PrivacyInfo.xcprivacy */; };
+		0B0000000000000000000105 /* VicuLiveActivities.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 0B0000000000000000000301 /* VicuLiveActivities.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0B3A00000000000000000001 /* Shared/LiveActivities/LiveActivityModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000001 /* Shared/LiveActivities/LiveActivityModels.swift */; };
+		0B4A00000000000000000001 /* Shared/LiveActivities/LiveActivityModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000001 /* Shared/LiveActivities/LiveActivityModels.swift */; };
+		0B3A00000000000000000002 /* Shared/LiveActivities/ActivityDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000002 /* Shared/LiveActivities/ActivityDesign.swift */; };
+		0B4A00000000000000000002 /* Shared/LiveActivities/ActivityDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000002 /* Shared/LiveActivities/ActivityDesign.swift */; };
+		0B3A00000000000000000003 /* Shared/LiveActivities/OrderActivityCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000003 /* Shared/LiveActivities/OrderActivityCard.swift */; };
+		0B4A00000000000000000003 /* Shared/LiveActivities/OrderActivityCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000003 /* Shared/LiveActivities/OrderActivityCard.swift */; };
+		0B3A00000000000000000004 /* Shared/LiveActivities/SessionActivityCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000004 /* Shared/LiveActivities/SessionActivityCard.swift */; };
+		0B4A00000000000000000004 /* Shared/LiveActivities/SessionActivityCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000004 /* Shared/LiveActivities/SessionActivityCard.swift */; };
+		0B3A00000000000000000005 /* Shared/LiveActivities/VicuDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000005 /* Shared/LiveActivities/VicuDeepLink.swift */; };
+		0B4A00000000000000000005 /* Shared/LiveActivities/VicuDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000005 /* Shared/LiveActivities/VicuDeepLink.swift */; };
+		0B3A00000000000000000006 /* Services/LiveActivities/LiveActivityPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000006 /* Services/LiveActivities/LiveActivityPolicy.swift */; };
+		0B3A00000000000000000007 /* Services/LiveActivities/LiveActivityPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000007 /* Services/LiveActivities/LiveActivityPresentation.swift */; };
+		0B3A00000000000000000008 /* Services/LiveActivities/LiveActivitySettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000008 /* Services/LiveActivities/LiveActivitySettings.swift */; };
+		0B3A00000000000000000009 /* Services/LiveActivities/LiveActivityCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A00000000000000000009 /* Services/LiveActivities/LiveActivityCoordinator.swift */; };
+		0B3A0000000000000000000A /* Features/LiveActivities/LiveActivityPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A0000000000000000000A /* Features/LiveActivities/LiveActivityPreviewView.swift */; };
+		0B4A0000000000000000000B /* Widgets/VicuLiveActivitiesBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A0000000000000000000B /* Widgets/VicuLiveActivitiesBundle.swift */; };
+		0B4A0000000000000000000C /* Widgets/OrderActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A0000000000000000000C /* Widgets/OrderActivityWidget.swift */; };
+		0B4A0000000000000000000D /* Widgets/SessionActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A0000000000000000000D /* Widgets/SessionActivityWidget.swift */; };
+		0B5A0000000000000000000E /* vicuTests/LiveActivityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2A0000000000000000000E /* vicuTests/LiveActivityTests.swift */; };
+		0B9A00000000000000000001 /* Services/Signing/DeviceKeyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B8A00000000000000000001 /* Services/Signing/DeviceKeyStore.swift */; };
+		0B9A00000000000000000002 /* Services/Signing/RequestSigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B8A00000000000000000002 /* Services/Signing/RequestSigner.swift */; };
+		0B9A00000000000000000003 /* Services/Signing/SigningAuthError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B8A00000000000000000003 /* Services/Signing/SigningAuthError.swift */; };
+		0B9A00000000000000000004 /* Services/Signing/RequestSigningInterceptor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B8A00000000000000000004 /* Services/Signing/RequestSigningInterceptor.swift */; };
+		0B9A00000000000000000005 /* vicuTests/RequestSigningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B8A00000000000000000005 /* vicuTests/RequestSigningTests.swift */; };
+		0BA000000000000000000101 /* Models/Credentials/VicuSessionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA000000000000000000201 /* Models/Credentials/VicuSessionModels.swift */; };
+		0BA000000000000000000102 /* Services/Credentials/KeychainVicuSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA000000000000000000202 /* Services/Credentials/KeychainVicuSessionStore.swift */; };
+		0BA000000000000000000103 /* Services/VicuServer/VicuServerClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA000000000000000000203 /* Services/VicuServer/VicuServerClient.swift */; };
+		0BA000000000000000000104 /* Services/VicuServer/VicuAuthClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA000000000000000000204 /* Services/VicuServer/VicuAuthClient.swift */; };
+		C0D300000000000000000102 = {isa = PBXBuildFile; fileRef = C0D300000000000000000202; };
+		C0D300000000000000000106 = {isa = PBXBuildFile; fileRef = C0D300000000000000000206; };
+		C0D300000000000000000105 = {isa = PBXBuildFile; fileRef = C0D300000000000000000205; };
+		C0D300000000000000000104 = {isa = PBXBuildFile; fileRef = C0D300000000000000000204; };
+		C0D300000000000000000103 = {isa = PBXBuildFile; fileRef = C0D300000000000000000203; };
+		C0D3000000000000000001A1 = {isa = PBXBuildFile; fileRef = C0D3000000000000000002A1; };
+		C0D300000000000000000101 = {isa = PBXBuildFile; fileRef = C0D300000000000000000201; };
+		0BA000000000000000000105 /* Services/VicuServer/VicuTradingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA000000000000000000205 /* Services/VicuServer/VicuTradingClient.swift */; };
+		0BA000000000000000000106 /* Services/VicuServer/VicuMarketClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA000000000000000000206 /* Services/VicuServer/VicuMarketClient.swift */; };
+		0BA000000000000000000107 /* Services/VicuServer/VicuMarketStreamClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA000000000000000000207 /* Services/VicuServer/VicuMarketStreamClient.swift */; };
+		0E1000000000000000000001 /* BrokerKit/BrokerFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001001 /* BrokerKit/BrokerFeature.swift */; };
+		0E1000000000000000000002 /* BrokerKit/BrokerSlot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001002 /* BrokerKit/BrokerSlot.swift */; };
+		0E1000000000000000000003 /* BrokerKit/FeatureFlags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001003 /* BrokerKit/FeatureFlags.swift */; };
+		0E1000000000000000000004 /* BrokerKit/BrokerModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001004 /* BrokerKit/BrokerModule.swift */; };
+		0E1000000000000000000005 /* BrokerKit/BrokerCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001005 /* BrokerKit/BrokerCatalog.swift */; };
+		0E1000000000000000000006 /* BrokerKit/BrokerRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001006 /* BrokerKit/BrokerRuntime.swift */; };
+		0E1000000000000000000007 /* Brokers/Alpaca/AlpacaModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001007 /* Brokers/Alpaca/AlpacaModule.swift */; };
+		0E1000000000000000000008 /* Brokers/Longbridge/LongbridgeModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001008 /* Brokers/Longbridge/LongbridgeModule.swift */; };
+		0E1000000000000000000009 /* App/BrokerModules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001009 /* App/BrokerModules.swift */; };
+		0E1000000000000000000010 /* Services/Brokerage/BrokerRPC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001010 /* Services/Brokerage/BrokerRPC.swift */; };
+		0E1000000000000000000011 /* Services/Brokerage/BrokerageModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001011 /* Services/Brokerage/BrokerageModels.swift */; };
+		0E1000000000000000000012 /* Services/Brokerage/BrokerageClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001012 /* Services/Brokerage/BrokerageClient.swift */; };
+		0E1000000000000000000013 /* Features/Home/AccountStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001013 /* Features/Home/AccountStore.swift */; };
+		0E1000000000000000000020 /* BrokerKit/BrokerCoreServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001020 /* BrokerKit/BrokerCoreServices.swift */; };
+		0E1000000000000000000021 /* BrokerKit/BrokerSectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001021 /* BrokerKit/BrokerSectionStore.swift */; };
+		0E1000000000000000000022 /* Brokers/Alpaca/AlpacaAccountSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001022 /* Brokers/Alpaca/AlpacaAccountSection.swift */; };
+		0E1000000000000000000023 /* Brokers/Longbridge/LongbridgeFunds.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001023 /* Brokers/Longbridge/LongbridgeFunds.swift */; };
+		0E1000000000000000000024 /* Brokers/Longbridge/LongbridgeFundsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001024 /* Brokers/Longbridge/LongbridgeFundsSection.swift */; };
+		0E1000000000000000000030 /* BrokerKit/BrokerMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1000000000000000001030 /* BrokerKit/BrokerMark.swift */; };
+		0BA000000000000000000108 /* Services/Broker/BrokerGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA000000000000000000208 /* Services/Broker/BrokerGateway.swift */; };
+		0BA000000000000000000109 /* Services/Auth/AlpacaOAuthCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA000000000000000000209 /* Services/Auth/AlpacaOAuthCoordinator.swift */; };
+		0BA00000000000000000010A /* AppModel+OAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA00000000000000000020A /* AppModel+OAuth.swift */; };
+		0BA00000000000000000010B /* Features/Brokerage/OAuthReconnectSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA00000000000000000020B /* Features/Brokerage/OAuthReconnectSheet.swift */; };
+		0BA00000000000000000010D /* vicuTests/BrokerAbstractionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA00000000000000000020D /* vicuTests/BrokerAbstractionTests.swift */; };
+		0AF5A00000000000000001A4 /* vicuTests/OptionStrategyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF5A00000000000000002A4 /* vicuTests/OptionStrategyTests.swift */; };
+		0ADE70000000000000000109 /* vicuTests/DevToolkitAccessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ADE70000000000000000209 /* vicuTests/DevToolkitAccessTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0B0000000000000000000901 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A0000000000000000000901 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0B0000000000000000000601;
+			remoteInfo = VicuLiveActivities;
+		};
+		0C0FA0000000000000000801 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0A0000000000000000000901 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A0000000000000000000901;
+			remoteInfo = vicu;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0B0000000000000000000803 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0B0000000000000000000105 /* VicuLiveActivities.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0D3000000000000000000107 /* Features/Signals/SymbolSignalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Signals/SymbolSignalView.swift; sourceTree = "<group>"; };
+		0D3000000000000000000115 /* Features/Signals/SignalIntervalSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Signals/SignalIntervalSheet.swift; sourceTree = "<group>"; };
+		0D3000000000000000000113 /* Features/Signals/SignalHistoryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Signals/SignalHistoryCard.swift; sourceTree = "<group>"; };
+		0D30000000000000000A0115 /* Features/Signals/SignalPrincipleSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Signals/SignalPrincipleSection.swift; sourceTree = "<group>"; };
+		0D30000000000000000A0113 /* Features/Signals/ActiveSignalCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Signals/ActiveSignalCard.swift; sourceTree = "<group>"; };
+		0D3000000000000000000513 /* Features/Signals/WatchlistBuySignalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Signals/WatchlistBuySignalsView.swift; sourceTree = "<group>"; };
+		0D3000000000000000000105 /* App/AppModel/AppModel+Signals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/AppModel/AppModel+Signals.swift"; sourceTree = "<group>"; };
+		0D3000000000000000000103 /* Services/VicuServer/VicuSignalsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VicuServer/VicuSignalsClient.swift; sourceTree = "<group>"; };
+		0D3000000000000000000101 /* Models/Signals/SymbolSignal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Signals/SymbolSignal.swift; sourceTree = "<group>"; };
+		0D3000000000000000000111 /* Models/Signals/SignalInterval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Signals/SignalInterval.swift; sourceTree = "<group>"; };
+		0A0000000000000000000201 /* VicuApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VicuApp.swift; sourceTree = "<group>"; };
+		0A0000000000000000000202 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		0A0000000000000000000203 /* Models/Navigation/AppTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Navigation/AppTab.swift; sourceTree = "<group>"; };
+		0A0000000000000000000204 /* Models/LoadState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/LoadState.swift; sourceTree = "<group>"; };
+		0A0000000000000000000205 /* Models/TradeEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/TradeEnvironment.swift; sourceTree = "<group>"; };
+		0A0F30000000000000000102 /* Services/Alpaca/Models/AlpacaAccountModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Alpaca/Models/AlpacaAccountModels.swift; sourceTree = "<group>"; };
+		0A0F30000000000000000202 /* Services/Brokerage/Holding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Brokerage/Holding.swift; sourceTree = "<group>"; };
+		0A0F30000000000000000302 /* Services/Alpaca/Models/AlpacaOrderModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Alpaca/Models/AlpacaOrderModels.swift; sourceTree = "<group>"; };
+		0A0F30000000000000000402 /* Services/Alpaca/Models/AlpacaAssetModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Alpaca/Models/AlpacaAssetModels.swift; sourceTree = "<group>"; };
+		0A0F30000000000000000502 /* Services/Alpaca/Models/AlpacaMarketModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Alpaca/Models/AlpacaMarketModels.swift; sourceTree = "<group>"; };
+		0A0F30000000000000000602 /* Services/Alpaca/Models/AlpacaStockDataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Alpaca/Models/AlpacaStockDataModels.swift; sourceTree = "<group>"; };
+		0A0F30000000000000000702 /* Services/Alpaca/Models/AlpacaOptionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Alpaca/Models/AlpacaOptionModels.swift; sourceTree = "<group>"; };
+		0A0F30000000000000000802 /* Services/Alpaca/Models/AlpacaNewsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Alpaca/Models/AlpacaNewsModels.swift; sourceTree = "<group>"; };
+		0A0F30000000000000000902 /* Services/Alpaca/Models/AlpacaPortfolioModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Alpaca/Models/AlpacaPortfolioModels.swift; sourceTree = "<group>"; };
+		0A0000000000000000000208 /* Models/OrderDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/OrderDraft.swift; sourceTree = "<group>"; };
+		0A0000000000000000000213 /* Features/Home/HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/HomeView.swift; sourceTree = "<group>"; };
+		0A0F90000000000000000201 /* Models/Portfolio/PortfolioIntelligence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Portfolio/PortfolioIntelligence.swift; sourceTree = "<group>"; };
+		0A0F90000000000000000202 /* Services/Intelligence/PortfolioIntelligenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Intelligence/PortfolioIntelligenceService.swift; sourceTree = "<group>"; };
+		0A0F90000000000000000203 /* Features/Home/HomeOverviewMetricsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/HomeOverviewMetricsCard.swift; sourceTree = "<group>"; };
+		0C0F90000000000000000201 /* PortfolioIntelligenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/PortfolioIntelligenceTests.swift; sourceTree = "<group>"; };
+		0D2000000000000000000205 /* VicuAssistantTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/VicuAssistantTests.swift; sourceTree = "<group>"; };
+		0D100000000000000000020B /* InvestmentThemesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/InvestmentThemesTests.swift; sourceTree = "<group>"; };
+		0D3000000000000000000117 /* SignalIntervalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/SignalIntervalTests.swift; sourceTree = "<group>"; };
+		0D1000000000000000000705 /* ThemeShareTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/ThemeShareTests.swift; sourceTree = "<group>"; };
+		0C0FA1000000000000000201 /* MarketSearchEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/MarketSearchEngineTests.swift; sourceTree = "<group>"; };
+		0C0FA1999900000000000201 /* WatchlistsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/WatchlistsStoreTests.swift; sourceTree = "<group>"; };
+		0C0FA10000000000000002B1 /* MarketSearchServerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/MarketSearchServerTests.swift; sourceTree = "<group>"; };
+		0C0FB1000000000000000201 /* AssetDetailStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/AssetDetailStoreTests.swift; sourceTree = "<group>"; };
+		0A0FB0000000000000000201 /* Features/AssetDetail/Store/AssetDetailRealtimeBatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/Store/AssetDetailRealtimeBatch.swift; sourceTree = "<group>"; };
+		0A0FB0000000000000000202 /* Features/AssetDetail/Store/AssetDetailBarSeries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/Store/AssetDetailBarSeries.swift; sourceTree = "<group>"; };
+		0A0FB0000000000000000203 /* Features/AssetDetail/Components/AssetDetailSharedComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/Components/AssetDetailSharedComponents.swift; sourceTree = "<group>"; };
+		0A0FB0000000000000000204 /* Features/AssetDetail/Components/AssetDetailChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/Components/AssetDetailChrome.swift; sourceTree = "<group>"; };
+		0A0FB0000000000000000205 /* Features/AssetDetail/Components/AssetDetailHeroAndChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/Components/AssetDetailHeroAndChart.swift; sourceTree = "<group>"; };
+		0A0FB0000000000000000206 /* Features/AssetDetail/Components/AssetDetailPanels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/Components/AssetDetailPanels.swift; sourceTree = "<group>"; };
+		0A0FB0000000000000000207 /* Features/AssetDetail/Navigation/InteractivePopGestureRestorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/Navigation/InteractivePopGestureRestorer.swift; sourceTree = "<group>"; };
+		0A0000000000000000000214 /* Features/Markets/MarketsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Markets/MarketsView.swift; sourceTree = "<group>"; };
+		0D1000000000000000000201 /* Models/Markets/InvestmentTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Markets/InvestmentTheme.swift; sourceTree = "<group>"; };
+		0D1000000000000000000202 /* Services/VicuServer/VicuThemeClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VicuServer/VicuThemeClient.swift; sourceTree = "<group>"; };
+		0A0FA00000000000000002A2 /* Services/VicuServer/VicuCompanyClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VicuServer/VicuCompanyClient.swift; sourceTree = "<group>"; };
+		0D100000000000000000020C /* Services/VicuServer/VicuMarketIntelligenceClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VicuServer/VicuMarketIntelligenceClient.swift; sourceTree = "<group>"; };
+		0D1000000000000000000203 /* Services/Intelligence/MarketIntelligenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Intelligence/MarketIntelligenceService.swift; sourceTree = "<group>"; };
+		0D1000000000000000000204 /* App/AppModel/AppModel+Themes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/AppModel/AppModel+Themes.swift"; sourceTree = "<group>"; };
+		0D1000000000000000000205 /* Features/Markets/Components/MarketDynamicsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Markets/Components/MarketDynamicsCard.swift; sourceTree = "<group>"; };
+		0D1000000000000000000206 /* Features/Markets/Components/InvestmentThemesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Markets/Components/InvestmentThemesSection.swift; sourceTree = "<group>"; };
+		0D1000000000000000000207 /* Features/Markets/Components/PortfolioThemeLensCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Markets/Components/PortfolioThemeLensCard.swift; sourceTree = "<group>"; };
+		0D1000000000000000000208 /* Features/Markets/ThemesDirectoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Markets/ThemesDirectoryView.swift; sourceTree = "<group>"; };
+		0D1000000000000000000209 /* Features/Markets/ThemeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Markets/ThemeDetailView.swift; sourceTree = "<group>"; };
+		0D2000000000000000000201 /* Models/Assistant/AssistantModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Assistant/AssistantModels.swift; sourceTree = "<group>"; };
+		0D2000000000000000000202 /* Services/VicuServer/VicuAssistantClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VicuServer/VicuAssistantClient.swift; sourceTree = "<group>"; };
+		0D2000000000000000000203 /* Features/Assistant/AssistantStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Assistant/AssistantStore.swift; sourceTree = "<group>"; };
+		0D2000000000000000000204 /* Features/Assistant/VicuAssistantSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Assistant/VicuAssistantSheet.swift; sourceTree = "<group>"; };
+		0D1000000000000000000301 /* Features/Markets/ThemeBriefDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Markets/ThemeBriefDetailView.swift; sourceTree = "<group>"; };
+		0D1000000000000000000703 /* DesignSystem/Charts/Treemap/SquarifiedTreemapLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Treemap/SquarifiedTreemapLayout.swift; sourceTree = "<group>"; };
+		0D1000000000000000000701 /* Features/Markets/ThemeShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Markets/ThemeShareSheet.swift; sourceTree = "<group>"; };
+		0D1000000000000000000501 /* Features/Markets/MarketDynamicsDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Markets/MarketDynamicsDetailView.swift; sourceTree = "<group>"; };
+		0D1000000000000000000601 /* Features/Markets/MarketTemperatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Markets/MarketTemperatureView.swift; sourceTree = "<group>"; };
+		0D1000000000000000000401 /* Models/Markets/StockInsight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Markets/StockInsight.swift; sourceTree = "<group>"; };
+		0D1000000000000000000403 /* Features/AssetDetail/Components/AssetInsightPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/Components/AssetInsightPanel.swift; sourceTree = "<group>"; };
+		0D1000000000000000000405 /* Features/AssetDetail/StockInsightDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/StockInsightDetailView.swift; sourceTree = "<group>"; };
+		0A0F60000000000000000203 /* Features/Markets/MarketIndexProxyPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Markets/MarketIndexProxyPanel.swift; sourceTree = "<group>"; };
+		0A0FA0000000000000000201 /* Features/Search/MarketSearchEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Search/MarketSearchEngine.swift; sourceTree = "<group>"; };
+		0A0FA0000000000000000202 /* Features/Search/MarketSearchStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Search/MarketSearchStore.swift; sourceTree = "<group>"; };
+		0A0FA0000000000000000203 /* Features/Search/MarketSearchComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Search/MarketSearchComponents.swift; sourceTree = "<group>"; };
+		0A0FA0000000000000000204 /* Features/Search/MarketSearchResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Search/MarketSearchResultsView.swift; sourceTree = "<group>"; };
+		0A0FA00000000000000002A1 /* Features/Search/MarketSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Search/MarketSearchView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000215 /* Features/Trade/TradeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Trade/TradeView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000216 /* Features/Orders/OrdersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Orders/OrdersView.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000200 /* DevToolkit/DevToolkitModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevToolkit/DevToolkitModels.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000201 /* DevToolkit/DevToolkitStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevToolkit/DevToolkitStore.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000202 /* DevToolkit/DevToolkitWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevToolkit/DevToolkitWindow.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000203 /* DevToolkit/DevToolkitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevToolkit/DevToolkitView.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000204 /* DevToolkit/DevToolkitLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevToolkit/DevToolkitLogin.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000205 /* DevToolkit/DevToolkitEndpoints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevToolkit/DevToolkitEndpoints.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000206 /* DevToolkit/DevToolkitHeaders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevToolkit/DevToolkitHeaders.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000207 /* DevToolkit/DevToolkitUnlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevToolkit/DevToolkitUnlock.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000208 /* DevToolkit/DevToolkitAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevToolkit/DevToolkitAccess.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000210 /* Diagnostics/DiagnosticsCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diagnostics/DiagnosticsCenter.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000211 /* Diagnostics/AppDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diagnostics/AppDiagnostics.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000212 /* Diagnostics/DiagnosticsSectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Diagnostics/DiagnosticsSectionsView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000218 /* Features/Brokerage/BrokerSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Brokerage/BrokerSettingsView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000219 /* Shared/Utilities/AppFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/Utilities/AppFormatting.swift; sourceTree = "<group>"; };
+		0A0000000000000000000220 /* Resources/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Resources/Assets.xcassets; sourceTree = "<group>"; };
+		0A0000000000000000000221 /* DesignSystem/AppTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/AppTypography.swift; sourceTree = "<group>"; };
+		0A0F70000000000000000201 /* Models/Caching/OptionDataCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Caching/OptionDataCache.swift; sourceTree = "<group>"; };
+		0A0F70000000000000000202 /* Models/Caching/SearchDataCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Caching/SearchDataCache.swift; sourceTree = "<group>"; };
+		0A0F70000000000000000203 /* Models/Caching/MarketAssetCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Caching/MarketAssetCache.swift; sourceTree = "<group>"; };
+		0A0F70000000000000000204 /* Models/Caching/NewsDataCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Caching/NewsDataCache.swift; sourceTree = "<group>"; };
+		0A0000000000000000000222 /* DesignSystem/AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/AppTheme.swift; sourceTree = "<group>"; };
+		0A0000000000000000000223 /* DesignSystem/Components/AppSectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppSectionHeader.swift; sourceTree = "<group>"; };
+		0A0000000000000000000224 /* DesignSystem/Components/AppMetricRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppMetricRow.swift; sourceTree = "<group>"; };
+		0A0000000000000000000225 /* DesignSystem/Components/AppFilterChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppFilterChip.swift; sourceTree = "<group>"; };
+		0A0000000000000000000226 /* Localization/L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization/L10n.swift; sourceTree = "<group>"; };
+		0A0000000000000000000227 /* Resources/Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Resources/Localizable.xcstrings; sourceTree = "<group>"; };
+		0A0000000000000000000228 /* Services/API/APIRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/API/APIRequest.swift; sourceTree = "<group>"; };
+		0A0000000000000000000229 /* Services/API/APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/API/APIClient.swift; sourceTree = "<group>"; };
+		0A0000000000000000000230 /* Services/App/AppServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/App/AppServices.swift; sourceTree = "<group>"; };
+		0AF100000000000000000201 /* Services/API/APIPaths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/API/APIPaths.swift; sourceTree = "<group>"; };
+		0AF400000000000000000201 /* Services/Configuration/AppConfigurationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Configuration/AppConfigurationStore.swift; sourceTree = "<group>"; };
+		0AF400000000000000000203 /* Services/Persistence/SQLiteDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Persistence/SQLiteDatabase.swift; sourceTree = "<group>"; };
+		0AF200000000000000000201 /* Services/PageServices/HomeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/PageServices/HomeService.swift; sourceTree = "<group>"; };
+		0AF200000000000000000202 /* Services/PageServices/PortfolioService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/PageServices/PortfolioService.swift; sourceTree = "<group>"; };
+		0AF200000000000000000203 /* Services/PageServices/OrdersService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/PageServices/OrdersService.swift; sourceTree = "<group>"; };
+		0AF200000000000000000204 /* Services/PageServices/TradeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/PageServices/TradeService.swift; sourceTree = "<group>"; };
+		0AF200000000000000000205 /* Services/PageServices/MarketsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/PageServices/MarketsService.swift; sourceTree = "<group>"; };
+		0AF200000000000000000206 /* Services/PageServices/WatchlistsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/PageServices/WatchlistsService.swift; sourceTree = "<group>"; };
+		0A0000000000000000000232 /* Features/Home/HomeHeroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/HomeHeroView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000233 /* Features/Home/AccountMetricsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/AccountMetricsView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000235 /* Models/Portfolio/PortfolioState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Portfolio/PortfolioState.swift; sourceTree = "<group>"; };
+		0A0000000000000000000236 /* Services/API/APIInterceptors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/API/APIInterceptors.swift; sourceTree = "<group>"; };
+		0A0000000000000000000246 /* Shared/Layouts/BasicLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/Layouts/BasicLayout.swift; sourceTree = "<group>"; };
+		0A0000000000000000000247 /* Features/More/MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/More/MoreView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000248 /* Models/AppearanceMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/AppearanceMode.swift; sourceTree = "<group>"; };
+		0A0000000000000000000249 /* Features/Settings/SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Settings/SettingsView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000250 /* DesignSystem/AppIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/AppIcon.swift; sourceTree = "<group>"; };
+		0A0F60000000000000000201 /* DesignSystem/AppImagePipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/AppImagePipeline.swift; sourceTree = "<group>"; };
+		0A0F6000000000000000A201 /* DesignSystem/SymbolBrandColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/SymbolBrandColor.swift; sourceTree = "<group>"; };
+		0A0F6000000000000000B203 /* Features/Home/PortfolioAnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/PortfolioAnalysisView.swift; sourceTree = "<group>"; };
+		0A0F6000000000000000B202 /* Features/Home/HomeAnalysisCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/HomeAnalysisCard.swift; sourceTree = "<group>"; };
+		0A0F6000000000000000B201 /* Features/Home/HomeHoldingsRingCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/HomeHoldingsRingCard.swift; sourceTree = "<group>"; };
+		0A0000000000000000000251 /* Models/AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/AppLanguage.swift; sourceTree = "<group>"; };
+		0A0000000000000000000260 /* Features/Home/AccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/AccountView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000261 /* DesignSystem/Components/AppAccountAvatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppAccountAvatar.swift; sourceTree = "<group>"; };
+		0A0000000000000000000262 /* Features/Home/HomeAccountPolling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/HomeAccountPolling.swift; sourceTree = "<group>"; };
+		0A0000000000000000000263 /* Shared/Reactive/RxPolling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/Reactive/RxPolling.swift; sourceTree = "<group>"; };
+		0A0000000000000000000264 /* Features/Home/RecentOrdersSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/RecentOrdersSummaryView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000265 /* Features/Orders/OrderSummaryListCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Orders/OrderSummaryListCard.swift; sourceTree = "<group>"; };
+		756B25DA56FB755F45E01B41 /* Features/Orders/OrderStrategyViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Orders/OrderStrategyViews.swift; sourceTree = "<group>"; };
+		0A0000000000000000000266 /* Features/Orders/OrdersFilterState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Orders/OrdersFilterState.swift; sourceTree = "<group>"; };
+		0A0000000000000000000267 /* Features/Orders/OrdersFilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Orders/OrdersFilterSheet.swift; sourceTree = "<group>"; };
+		0A0000000000000000000268 /* Features/Home/AccountActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/AccountActivityView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000281 /* Services/Alpaca/AlpacaRealtimeModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Alpaca/AlpacaRealtimeModels.swift; sourceTree = "<group>"; };
+		0A0000000000000000000283 /* Features/AssetDetail/AssetDetailStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/AssetDetailStore.swift; sourceTree = "<group>"; };
+		0A0F60000000000000000202 /* Features/AssetDetail/AssetDetailServicing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/AssetDetailServicing.swift; sourceTree = "<group>"; };
+		0A0000000000000000000284 /* Features/AssetDetail/AssetDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/AssetDetailView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000285 /* DesignSystem/Components/SymbolLogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/SymbolLogoView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000286 /* Features/AssetDetail/AssetDetailChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/AssetDetailChart.swift; sourceTree = "<group>"; };
+		0A0000000000000000000287 /* Features/Trade/TradeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Trade/TradeStore.swift; sourceTree = "<group>"; };
+		0A0000000000000000000290 /* Features/Orders/OrderDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Orders/OrderDetailView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000291 /* DesignSystem/Components/AppCopyableIdentifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppCopyableIdentifier.swift; sourceTree = "<group>"; };
+		0A0000000000000000000292 /* DesignSystem/Components/MarketSessionTimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/MarketSessionTimelineView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000293 /* Features/Markets/Skeletons/MarketsSkeletons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Markets/Skeletons/MarketsSkeletons.swift; sourceTree = "<group>"; };
+		0A0000000000000000000294 /* DesignSystem/Components/AppPriceText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppPriceText.swift; sourceTree = "<group>"; };
+		0A0000000000000000000295 /* DesignSystem/Components/AppRangePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppRangePicker.swift; sourceTree = "<group>"; };
+		0A0000000000000000000296 /* DesignSystem/Components/AppToast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppToast.swift; sourceTree = "<group>"; };
+		0A0000000000000000000297 /* DesignSystem/Components/AppEmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppEmptyStateView.swift; sourceTree = "<group>"; };
+		0A0000000000000000000299 /* Features/AssetDetail/AssetLevelOneBook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/AssetLevelOneBook.swift; sourceTree = "<group>"; };
+		0A00000000000000000002A0 /* Features/AssetDetail/AssetPositionShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/AssetPositionShareSheet.swift; sourceTree = "<group>"; };
+		0A00000000000000000002A1 /* Features/AssetDetail/AssetShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/AssetShareSheet.swift; sourceTree = "<group>"; };
+		0A00000000000000000002A2 /* Features/AssetDetail/AssetShareSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/AssetShareSupport.swift; sourceTree = "<group>"; };
+		0A00000000000000000002B0 /* Features/Positions/PositionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Positions/PositionDetailView.swift; sourceTree = "<group>"; };
+		0A00000000000000000002B1 /* Features/Positions/PositionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Positions/PositionsView.swift; sourceTree = "<group>"; };
+		0AF5A00000000000000002A1 /* Models/Options/OptionStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Options/OptionStrategy.swift; sourceTree = "<group>"; };
+		0AF5A00000000000000002A2 /* Features/Positions/OptionStrategySupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Positions/OptionStrategySupport.swift; sourceTree = "<group>"; };
+		0AF5A00000000000000002A3 /* Features/Positions/OptionStrategyDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Positions/OptionStrategyDetailView.swift; sourceTree = "<group>"; };
+		0AF5A0000000000000000AB2 /* Features/Positions/OptionStrategyShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Positions/OptionStrategyShareSheet.swift; sourceTree = "<group>"; };
+		0A00000000000000000002B2 /* Features/Positions/PositionCategorySupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Positions/PositionCategorySupport.swift; sourceTree = "<group>"; };
+		0A00000000000000000002B3 /* Features/Positions/PositionsShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Positions/PositionsShareSheet.swift; sourceTree = "<group>"; };
+		0A00000000000000000002C1 /* Shared/Utilities/ErrorCancellation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/Utilities/ErrorCancellation.swift; sourceTree = "<group>"; };
+		0A00000000000000000002C2 /* DesignSystem/Components/AppInfiniteScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppInfiniteScrollView.swift; sourceTree = "<group>"; };
+		0A00000000000000000002D0 /* Features/Trade/TradeOrderConfirmationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Trade/TradeOrderConfirmationSheet.swift; sourceTree = "<group>"; };
+		0A00000000000000000002D2 /* DesignSystem/Components/HoldToConfirmButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/HoldToConfirmButton.swift; sourceTree = "<group>"; };
+		0A0F8000000000000000020F /* DesignSystem/Components/AppConfirmationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppConfirmationSheet.swift; sourceTree = "<group>"; };
+		0C0000000000000000000201 /* PageCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/PageCacheTests.swift; sourceTree = "<group>"; };
+		0C000000000000000000A201 /* SymbolBrandColorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/SymbolBrandColorTests.swift; sourceTree = "<group>"; };
+		0C000000000000000000B201 /* HomeHoldingsSegmentsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/HomeHoldingsSegmentsTests.swift; sourceTree = "<group>"; };
+		0C0000000000000000000202 /* AssetPositionSharePerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/AssetPositionSharePerformanceTests.swift; sourceTree = "<group>"; };
+		0C0F60000000000000000203 /* OrderDraftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/OrderDraftTests.swift; sourceTree = "<group>"; };
+		0A00000000000000000002D3 /* Features/AssetDetail/Skeletons/AssetSkeletons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/Skeletons/AssetSkeletons.swift; sourceTree = "<group>"; };
+		0A00000000000000000002D4 /* Features/Home/Skeletons/HomeSkeletons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/Skeletons/HomeSkeletons.swift; sourceTree = "<group>"; };
+		0A00000000000000000002E0 /* Features/AssetDetail/AssetNewsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/AssetNewsSheet.swift; sourceTree = "<group>"; };
+		0A00000000000000000002E1 /* Features/AssetDetail/AssetOptionsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/AssetOptionsSheet.swift; sourceTree = "<group>"; };
+		0A00000000000000000002E2 /* Features/AssetDetail/AssetOptionsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/AssetOptionsStore.swift; sourceTree = "<group>"; };
+		0A00000000000000000002E3 /* Features/AssetDetail/AssetOptionsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/AssetOptionsModels.swift; sourceTree = "<group>"; };
+		0A00000000000000000002E4 /* Features/OptionDetail/OptionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/OptionDetail/OptionDetailView.swift; sourceTree = "<group>"; };
+		0A00000000000000000002E5 /* Features/OptionDetail/OptionDetailStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/OptionDetail/OptionDetailStore.swift; sourceTree = "<group>"; };
+		0A00000000000000000002E6 /* Features/OptionDetail/OptionDetailModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/OptionDetail/OptionDetailModels.swift; sourceTree = "<group>"; };
+		0A00000000000000000002E7 /* Features/OptionDetail/OptionTradeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/OptionDetail/OptionTradeView.swift; sourceTree = "<group>"; };
+		0B6A00000000000000000001 /* Services/Notifications/NotificationSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Notifications/NotificationSettings.swift; sourceTree = "<group>"; };
+		0B6A00000000000000000002 /* Services/Notifications/NotificationPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Notifications/NotificationPolicy.swift; sourceTree = "<group>"; };
+		0B6A00000000000000000003 /* Services/Notifications/NotificationPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Notifications/NotificationPresentation.swift; sourceTree = "<group>"; };
+		0B6A00000000000000000004 /* Services/Notifications/NotificationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Notifications/NotificationCoordinator.swift; sourceTree = "<group>"; };
+		0B6A00000000000000000005 /* Features/Notifications/NotificationPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Notifications/NotificationPreviewView.swift; sourceTree = "<group>"; };
+		0B6A00000000000000000006 /* vicuTests/NotificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/NotificationTests.swift; sourceTree = "<group>"; };
+		0A00000000000000000002F4 /* Features/Notifications/NotificationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Notifications/NotificationSettingsView.swift; sourceTree = "<group>"; };
+		0A00000000000000000002F5 /* Models/Credentials/CredentialModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Credentials/CredentialModels.swift; sourceTree = "<group>"; };
+		0A00000000000000000002F6 /* Models/Caching/AppModelCacheKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Caching/AppModelCacheKeys.swift; sourceTree = "<group>"; };
+		0A00000000000000000002F7 /* AppModel+Navigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Navigation.swift"; sourceTree = "<group>"; };
+		0A00000000000000000002F8 /* AppModel+Credentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Credentials.swift"; sourceTree = "<group>"; };
+		0A00000000000000000002F9 /* AppModel+Portfolio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Portfolio.swift"; sourceTree = "<group>"; };
+		0A00000000000000000002FA /* AppModel+Markets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Markets.swift"; sourceTree = "<group>"; };
+		0A00000000000000000002FB /* AppModel+Realtime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Realtime.swift"; sourceTree = "<group>"; };
+		0A00000000000000000002FC /* AppModel+Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Utilities.swift"; sourceTree = "<group>"; };
+		0A7777777777777777777801 /* AppModel+Watchlists.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Watchlists.swift"; sourceTree = "<group>"; };
+		0A7777777777777777777802 /* Features/Watchlists/WatchlistsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Watchlists/WatchlistsStore.swift; sourceTree = "<group>"; };
+		0A7777777777777777777803 /* Features/Watchlists/WatchlistsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Watchlists/WatchlistsView.swift; sourceTree = "<group>"; };
+		0A7777777777777777777804 /* Features/Watchlists/Skeletons/WatchlistsSkeletons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Watchlists/Skeletons/WatchlistsSkeletons.swift; sourceTree = "<group>"; };
+		0A7777777777777777777805 /* Features/OptionDetail/Skeletons/OptionDetailSkeletons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/OptionDetail/Skeletons/OptionDetailSkeletons.swift; sourceTree = "<group>"; };
+		0A00000000000000000002FD /* Models/Orders/OrdersListRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Orders/OrdersListRequest.swift; sourceTree = "<group>"; };
+		6060B4D116F79737A0B19D02 /* Models/Orders/OrderOptionStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Orders/OrderOptionStrategy.swift; sourceTree = "<group>"; };
+		0A00000000000000000002FE /* Models/Trade/TradeSubmitResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Trade/TradeSubmitResult.swift; sourceTree = "<group>"; };
+		0A00000000000000000002FF /* Shared/Utilities/APIClientError+Authentication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Shared/Utilities/APIClientError+Authentication.swift"; sourceTree = "<group>"; };
+		0A0000000000000000000301 /* vicu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = vicu.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A90A90A90A90A90A90A9002 /* DesignSystem/Components/QuoteSizeRatioBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/QuoteSizeRatioBar.swift; sourceTree = "<group>"; };
+		0A90A90A90A90A90A90A9012 /* DesignSystem/Components/OrderPriceEditorCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/OrderPriceEditorCard.swift; sourceTree = "<group>"; };
+		0A90A90A90A90A90A90A9014 /* Features/Orders/OrderModificationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Orders/OrderModificationSheet.swift; sourceTree = "<group>"; };
+		0A91A91A91A91A91A91A9102 /* DesignSystem/Components/AppMarqueeText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppMarqueeText.swift; sourceTree = "<group>"; };
+		0A92A92A92A92A92A92A9202 /* DesignSystem/Components/AppScreenHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppScreenHeader.swift; sourceTree = "<group>"; };
+		0A93A93A93A93A93A93A9302 /* DesignSystem/Components/AppSettingsComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Components/AppSettingsComponents.swift; sourceTree = "<group>"; };
+		0A0F80000000000000000201 /* DesignSystem/Charts/Models/FinancialChartModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Models/FinancialChartModels.swift; sourceTree = "<group>"; };
+		0A0F80000000000000000202 /* DesignSystem/Charts/Engine/FinancialChartYAxisSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Engine/FinancialChartYAxisSolver.swift; sourceTree = "<group>"; };
+		0A0F80000000000000000203 /* DesignSystem/Charts/Engine/FinancialChartCoordinateSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Engine/FinancialChartCoordinateSystem.swift; sourceTree = "<group>"; };
+		0A0F80000000000000000204 /* DesignSystem/Charts/Engine/FinancialChartDownsampler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Engine/FinancialChartDownsampler.swift; sourceTree = "<group>"; };
+		0A0F80000000000000000205 /* DesignSystem/Charts/Engine/FinancialChartViewport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Engine/FinancialChartViewport.swift; sourceTree = "<group>"; };
+		0A0F80000000000000000206 /* DesignSystem/Charts/Rendering/FinancialChartPathBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Rendering/FinancialChartPathBuilder.swift; sourceTree = "<group>"; };
+		0A0F80000000000000000207 /* DesignSystem/Charts/Rendering/FinancialChartBaseCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Rendering/FinancialChartBaseCanvas.swift; sourceTree = "<group>"; };
+		0A0F80000000000000000208 /* DesignSystem/Charts/Rendering/FinancialChartCrosshairOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Rendering/FinancialChartCrosshairOverlay.swift; sourceTree = "<group>"; };
+		0A0F8000000000000000020C /* DesignSystem/Charts/Rendering/FinancialChartMorphCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Rendering/FinancialChartMorphCanvas.swift; sourceTree = "<group>"; };
+		0A0F80000000000000000209 /* DesignSystem/Charts/Interaction/FinancialChartGestureOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Interaction/FinancialChartGestureOverlay.swift; sourceTree = "<group>"; };
+		0A0F8000000000000000020A /* DesignSystem/Charts/Views/FinancialChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Views/FinancialChartView.swift; sourceTree = "<group>"; };
+		0A0F8000000000000000020D /* DesignSystem/Charts/Options/OptionPayoffModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Options/OptionPayoffModel.swift; sourceTree = "<group>"; };
+		0A0F8000000000000000020E /* DesignSystem/Charts/Options/OptionPayoffChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Options/OptionPayoffChartView.swift; sourceTree = "<group>"; };
+		0A0F8000000000000000020B /* Features/AssetDetail/Chart/AssetIntradaySessionMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/Chart/AssetIntradaySessionMapper.swift; sourceTree = "<group>"; };
+		0A0F80000000000000000210 /* DesignSystem/Charts/Engine/FinancialChartTradeMarkerLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Engine/FinancialChartTradeMarkerLayout.swift; sourceTree = "<group>"; };
+		0A0F80000000000000000211 /* DesignSystem/Charts/Rendering/FinancialChartTradeMarkerRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem/Charts/Rendering/FinancialChartTradeMarkerRenderer.swift; sourceTree = "<group>"; };
+		0A0F80000000000000000212 /* Features/AssetDetail/Chart/AssetTradeMarkerMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/Chart/AssetTradeMarkerMapper.swift; sourceTree = "<group>"; };
+		0D3000000000000000000109 /* Features/AssetDetail/Chart/AssetSignalMarkerMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/AssetDetail/Chart/AssetSignalMarkerMapper.swift; sourceTree = "<group>"; };
+		0C0F80000000000000000201 /* FinancialChartEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/FinancialChartEngineTests.swift; sourceTree = "<group>"; };
+		0AC0000000000000000C0001 /* Resources/AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = Resources/AppIcon.icon; sourceTree = "<group>"; };
+		0AC0000000000000000C0005 /* Resources/AppIconDev.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = Resources/AppIconDev.icon; sourceTree = "<group>"; };
+		0AC0000000000000000C0003 /* Resources/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Resources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0B0000000000000000000204 /* Widgets/VicuLiveActivities-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Widgets/VicuLiveActivities-Info.plist"; sourceTree = "<group>"; };
+		0B0000000000000000000301 /* VicuLiveActivities.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VicuLiveActivities.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0C0FA0000000000000000301 /* vicuTests.xctest */ = {isa = PBXFileReference; explicitFileType = "wrapper.cfbundle"; includeInIndex = 0; path = vicuTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0B2A00000000000000000001 /* Shared/LiveActivities/LiveActivityModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/LiveActivities/LiveActivityModels.swift; sourceTree = "<group>"; };
+		0B2A00000000000000000002 /* Shared/LiveActivities/ActivityDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/LiveActivities/ActivityDesign.swift; sourceTree = "<group>"; };
+		0B2A00000000000000000003 /* Shared/LiveActivities/OrderActivityCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/LiveActivities/OrderActivityCard.swift; sourceTree = "<group>"; };
+		0B2A00000000000000000004 /* Shared/LiveActivities/SessionActivityCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/LiveActivities/SessionActivityCard.swift; sourceTree = "<group>"; };
+		0B2A00000000000000000005 /* Shared/LiveActivities/VicuDeepLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared/LiveActivities/VicuDeepLink.swift; sourceTree = "<group>"; };
+		0B2A00000000000000000006 /* Services/LiveActivities/LiveActivityPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/LiveActivities/LiveActivityPolicy.swift; sourceTree = "<group>"; };
+		0B2A00000000000000000007 /* Services/LiveActivities/LiveActivityPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/LiveActivities/LiveActivityPresentation.swift; sourceTree = "<group>"; };
+		0B2A00000000000000000008 /* Services/LiveActivities/LiveActivitySettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/LiveActivities/LiveActivitySettings.swift; sourceTree = "<group>"; };
+		0B2A00000000000000000009 /* Services/LiveActivities/LiveActivityCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/LiveActivities/LiveActivityCoordinator.swift; sourceTree = "<group>"; };
+		0B2A0000000000000000000A /* Features/LiveActivities/LiveActivityPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/LiveActivities/LiveActivityPreviewView.swift; sourceTree = "<group>"; };
+		0B2A0000000000000000000B /* Widgets/VicuLiveActivitiesBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widgets/VicuLiveActivitiesBundle.swift; sourceTree = "<group>"; };
+		0B2A0000000000000000000C /* Widgets/OrderActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widgets/OrderActivityWidget.swift; sourceTree = "<group>"; };
+		0B2A0000000000000000000D /* Widgets/SessionActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widgets/SessionActivityWidget.swift; sourceTree = "<group>"; };
+		0B2A0000000000000000000E /* vicuTests/LiveActivityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/LiveActivityTests.swift; sourceTree = "<group>"; };
+		0B8A00000000000000000001 /* Services/Signing/DeviceKeyStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Signing/DeviceKeyStore.swift; sourceTree = "<group>"; };
+		0B8A00000000000000000002 /* Services/Signing/RequestSigner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Signing/RequestSigner.swift; sourceTree = "<group>"; };
+		0B8A00000000000000000003 /* Services/Signing/SigningAuthError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Signing/SigningAuthError.swift; sourceTree = "<group>"; };
+		0B8A00000000000000000004 /* Services/Signing/RequestSigningInterceptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Signing/RequestSigningInterceptor.swift; sourceTree = "<group>"; };
+		0B8A00000000000000000005 /* vicuTests/RequestSigningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/RequestSigningTests.swift; sourceTree = "<group>"; };
+		0BA000000000000000000201 /* Models/Credentials/VicuSessionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Credentials/VicuSessionModels.swift; sourceTree = "<group>"; };
+		0BA000000000000000000202 /* Services/Credentials/KeychainVicuSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Credentials/KeychainVicuSessionStore.swift; sourceTree = "<group>"; };
+		0BA000000000000000000203 /* Services/VicuServer/VicuServerClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VicuServer/VicuServerClient.swift; sourceTree = "<group>"; };
+		0BA000000000000000000204 /* Services/VicuServer/VicuAuthClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VicuServer/VicuAuthClient.swift; sourceTree = "<group>"; };
+		C0D300000000000000000202 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Brokerage/PasskeyLoginButton.swift; sourceTree = "<group>"; };
+		C0D300000000000000000206 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Account/AccountSecurity.swift; sourceTree = "<group>"; };
+		C0D300000000000000000205 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Account/BrokerManager.swift; sourceTree = "<group>"; };
+		C0D300000000000000000204 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Account/AccountAccess.swift; sourceTree = "<group>"; };
+		C0D300000000000000000203 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Account/AccountProvider.swift; sourceTree = "<group>"; };
+		C0D3000000000000000002A1 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Account/EmailSuggestions.swift; sourceTree = "<group>"; };
+		C0D300000000000000000201 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VicuServer/VicuPasskey.swift; sourceTree = "<group>"; };
+		0BA000000000000000000205 /* Services/VicuServer/VicuTradingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VicuServer/VicuTradingClient.swift; sourceTree = "<group>"; };
+		0BA000000000000000000206 /* Services/VicuServer/VicuMarketClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VicuServer/VicuMarketClient.swift; sourceTree = "<group>"; };
+		0BA000000000000000000207 /* Services/VicuServer/VicuMarketStreamClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/VicuServer/VicuMarketStreamClient.swift; sourceTree = "<group>"; };
+		0E1000000000000000001001 /* BrokerKit/BrokerFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrokerKit/BrokerFeature.swift; sourceTree = "<group>"; };
+		0E1000000000000000001002 /* BrokerKit/BrokerSlot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrokerKit/BrokerSlot.swift; sourceTree = "<group>"; };
+		0E1000000000000000001003 /* BrokerKit/FeatureFlags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrokerKit/FeatureFlags.swift; sourceTree = "<group>"; };
+		0E1000000000000000001004 /* BrokerKit/BrokerModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrokerKit/BrokerModule.swift; sourceTree = "<group>"; };
+		0E1000000000000000001005 /* BrokerKit/BrokerCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrokerKit/BrokerCatalog.swift; sourceTree = "<group>"; };
+		0E1000000000000000001006 /* BrokerKit/BrokerRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrokerKit/BrokerRuntime.swift; sourceTree = "<group>"; };
+		0E1000000000000000001007 /* Brokers/Alpaca/AlpacaModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brokers/Alpaca/AlpacaModule.swift; sourceTree = "<group>"; };
+		0E1000000000000000001008 /* Brokers/Longbridge/LongbridgeModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brokers/Longbridge/LongbridgeModule.swift; sourceTree = "<group>"; };
+		0E1000000000000000001009 /* App/BrokerModules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/BrokerModules.swift; sourceTree = "<group>"; };
+		0E1000000000000000001010 /* Services/Brokerage/BrokerRPC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Brokerage/BrokerRPC.swift; sourceTree = "<group>"; };
+		0E1000000000000000001011 /* Services/Brokerage/BrokerageModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Brokerage/BrokerageModels.swift; sourceTree = "<group>"; };
+		0E1000000000000000001012 /* Services/Brokerage/BrokerageClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Brokerage/BrokerageClient.swift; sourceTree = "<group>"; };
+		0E1000000000000000001013 /* Features/Home/AccountStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Home/AccountStore.swift; sourceTree = "<group>"; };
+		0E1000000000000000001020 /* BrokerKit/BrokerCoreServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrokerKit/BrokerCoreServices.swift; sourceTree = "<group>"; };
+		0E1000000000000000001021 /* BrokerKit/BrokerSectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrokerKit/BrokerSectionStore.swift; sourceTree = "<group>"; };
+		0E1000000000000000001022 /* Brokers/Alpaca/AlpacaAccountSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brokers/Alpaca/AlpacaAccountSection.swift; sourceTree = "<group>"; };
+		0E1000000000000000001023 /* Brokers/Longbridge/LongbridgeFunds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brokers/Longbridge/LongbridgeFunds.swift; sourceTree = "<group>"; };
+		0E1000000000000000001024 /* Brokers/Longbridge/LongbridgeFundsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brokers/Longbridge/LongbridgeFundsSection.swift; sourceTree = "<group>"; };
+		0E1000000000000000001030 /* BrokerKit/BrokerMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrokerKit/BrokerMark.swift; sourceTree = "<group>"; };
+		0BA000000000000000000208 /* Services/Broker/BrokerGateway.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Broker/BrokerGateway.swift; sourceTree = "<group>"; };
+		0BA000000000000000000209 /* Services/Auth/AlpacaOAuthCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/Auth/AlpacaOAuthCoordinator.swift; sourceTree = "<group>"; };
+		0BA00000000000000000020A /* AppModel+OAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+OAuth.swift"; sourceTree = "<group>"; };
+		0BA00000000000000000020B /* Features/Brokerage/OAuthReconnectSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Brokerage/OAuthReconnectSheet.swift; sourceTree = "<group>"; };
+		0BA00000000000000000020D /* vicuTests/BrokerAbstractionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/BrokerAbstractionTests.swift; sourceTree = "<group>"; };
+		0AF5A00000000000000002A4 /* vicuTests/OptionStrategyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/OptionStrategyTests.swift; sourceTree = "<group>"; };
+		0ADE70000000000000000209 /* vicuTests/DevToolkitAccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = vicuTests/DevToolkitAccessTests.swift; sourceTree = "<group>"; };
+		0A0F99000000000000000001 /* Config/Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Config/Debug.xcconfig"; sourceTree = "<group>"; };
+		0A0F99000000000000000002 /* Config/Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Config/Release.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0A0000000000000000000401 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A0000000000000000000170 /* RxSwift in Frameworks */,
+				0A0F40000000000000000171 /* Nuke in Frameworks */,
+				0A0F40000000000000000172 /* NukeUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0B0000000000000000000401 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0C0FA0000000000000000402 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0A0000000000000000000501 = {
+			isa = PBXGroup;
+			children = (
+				0A0000000000000000000502,
+				0A0F99000000000000000001 /* Config/Debug.xcconfig */,
+				0A0F99000000000000000002 /* Config/Release.xcconfig */,
+				0A0000000000000000000503 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0A0000000000000000000502 = {
+			isa = PBXGroup;
+			children = (
+				0A0000000000000000000505 /* App */,
+				0A00000000000000000002F5 /* Models/Credentials/CredentialModels.swift */,
+				0A00000000000000000002F6 /* Models/Caching/AppModelCacheKeys.swift */,
+				0A00000000000000000002FD /* Models/Orders/OrdersListRequest.swift */,
+				6060B4D116F79737A0B19D02 /* Models/Orders/OrderOptionStrategy.swift */,
+				0A00000000000000000002FE /* Models/Trade/TradeSubmitResult.swift */,
+				0A00000000000000000002FF /* Shared/Utilities/APIClientError+Authentication.swift */,
+				0A0000000000000000000203 /* Models/Navigation/AppTab.swift */,
+				0A0000000000000000000235 /* Models/Portfolio/PortfolioState.swift */,
+				0A0000000000000000000204 /* Models/LoadState.swift */,
+				0A0000000000000000000205 /* Models/TradeEnvironment.swift */,
+				0A0000000000000000000251 /* Models/AppLanguage.swift */,
+				0A0000000000000000000248 /* Models/AppearanceMode.swift */,
+				0A0000000000000000000208 /* Models/OrderDraft.swift */,
+				0A0F30000000000000000102 /* Services/Alpaca/Models/AlpacaAccountModels.swift */,
+				0A0F30000000000000000202 /* Services/Brokerage/Holding.swift */,
+				0A0F30000000000000000302 /* Services/Alpaca/Models/AlpacaOrderModels.swift */,
+				0A0F30000000000000000402 /* Services/Alpaca/Models/AlpacaAssetModels.swift */,
+				0A0F30000000000000000502 /* Services/Alpaca/Models/AlpacaMarketModels.swift */,
+				0A0F30000000000000000602 /* Services/Alpaca/Models/AlpacaStockDataModels.swift */,
+				0A0F30000000000000000702 /* Services/Alpaca/Models/AlpacaOptionModels.swift */,
+				0A0F30000000000000000802 /* Services/Alpaca/Models/AlpacaNewsModels.swift */,
+				0A0F30000000000000000902 /* Services/Alpaca/Models/AlpacaPortfolioModels.swift */,
+				0A0000000000000000000281 /* Services/Alpaca/AlpacaRealtimeModels.swift */,
+				0A0000000000000000000213 /* Features/Home/HomeView.swift */,
+				0A0F90000000000000000201 /* Models/Portfolio/PortfolioIntelligence.swift */,
+				0A0F90000000000000000202 /* Services/Intelligence/PortfolioIntelligenceService.swift */,
+				0A0F90000000000000000203 /* Features/Home/HomeOverviewMetricsCard.swift */,
+				0C0F90000000000000000201 /* PortfolioIntelligenceTests.swift */,
+				0D2000000000000000000205 /* VicuAssistantTests.swift */,
+				0D100000000000000000020B /* InvestmentThemesTests.swift */,
+				0D3000000000000000000117 /* SignalIntervalTests.swift */,
+				0D1000000000000000000705 /* ThemeShareTests.swift */,
+				0C0FA1000000000000000201 /* MarketSearchEngineTests.swift */,
+				0C0FA1999900000000000201 /* WatchlistsStoreTests.swift */,
+				0C0FA10000000000000002B1 /* MarketSearchServerTests.swift */,
+				0C0FB1000000000000000201 /* AssetDetailStoreTests.swift */,
+				0A0000000000000000000260 /* Features/Home/AccountView.swift */,
+				0A0000000000000000000268 /* Features/Home/AccountActivityView.swift */,
+				0A0000000000000000000262 /* Features/Home/HomeAccountPolling.swift */,
+				0A0000000000000000000283 /* Features/AssetDetail/AssetDetailStore.swift */,
+				0A0FB0000000000000000201 /* Features/AssetDetail/Store/AssetDetailRealtimeBatch.swift */,
+				0A0FB0000000000000000202 /* Features/AssetDetail/Store/AssetDetailBarSeries.swift */,
+				0A0F60000000000000000202 /* Features/AssetDetail/AssetDetailServicing.swift */,
+				0A0000000000000000000284 /* Features/AssetDetail/AssetDetailView.swift */,
+				0A0FB0000000000000000203 /* Features/AssetDetail/Components/AssetDetailSharedComponents.swift */,
+				0A0FB0000000000000000204 /* Features/AssetDetail/Components/AssetDetailChrome.swift */,
+				0A0FB0000000000000000205 /* Features/AssetDetail/Components/AssetDetailHeroAndChart.swift */,
+				0A0FB0000000000000000206 /* Features/AssetDetail/Components/AssetDetailPanels.swift */,
+				0A0FB0000000000000000207 /* Features/AssetDetail/Navigation/InteractivePopGestureRestorer.swift */,
+				0A0000000000000000000286 /* Features/AssetDetail/AssetDetailChart.swift */,
+				0A00000000000000000002E0 /* Features/AssetDetail/AssetNewsSheet.swift */,
+				0A00000000000000000002E1 /* Features/AssetDetail/AssetOptionsSheet.swift */,
+				0A00000000000000000002E2 /* Features/AssetDetail/AssetOptionsStore.swift */,
+				0A00000000000000000002E3 /* Features/AssetDetail/AssetOptionsModels.swift */,
+				0A00000000000000000002E4 /* Features/OptionDetail/OptionDetailView.swift */,
+				0A00000000000000000002E5 /* Features/OptionDetail/OptionDetailStore.swift */,
+				0A00000000000000000002E6 /* Features/OptionDetail/OptionDetailModels.swift */,
+				0A00000000000000000002E7 /* Features/OptionDetail/OptionTradeView.swift */,
+				0A0000000000000000000299 /* Features/AssetDetail/AssetLevelOneBook.swift */,
+				0A00000000000000000002A0 /* Features/AssetDetail/AssetPositionShareSheet.swift */,
+				0A00000000000000000002A1 /* Features/AssetDetail/AssetShareSheet.swift */,
+				0A00000000000000000002A2 /* Features/AssetDetail/AssetShareSupport.swift */,
+				0A00000000000000000002B0 /* Features/Positions/PositionDetailView.swift */,
+				0A00000000000000000002B1 /* Features/Positions/PositionsView.swift */,
+				0AF5A00000000000000002A1 /* Models/Options/OptionStrategy.swift */,
+				0AF5A00000000000000002A2 /* Features/Positions/OptionStrategySupport.swift */,
+				0AF5A00000000000000002A3 /* Features/Positions/OptionStrategyDetailView.swift */,
+				0AF5A0000000000000000AB2 /* Features/Positions/OptionStrategyShareSheet.swift */,
+				0A00000000000000000002B2 /* Features/Positions/PositionCategorySupport.swift */,
+				0A00000000000000000002B3 /* Features/Positions/PositionsShareSheet.swift */,
+				0A7777777777777777777802 /* Features/Watchlists/WatchlistsStore.swift */,
+				0A7777777777777777777803 /* Features/Watchlists/WatchlistsView.swift */,
+				0A0000000000000000000214 /* Features/Markets/MarketsView.swift */,
+				0D1000000000000000000201 /* Models/Markets/InvestmentTheme.swift */,
+				0D1000000000000000000202 /* Services/VicuServer/VicuThemeClient.swift */,
+				0A0FA00000000000000002A2 /* Services/VicuServer/VicuCompanyClient.swift */,
+				0D100000000000000000020C /* Services/VicuServer/VicuMarketIntelligenceClient.swift */,
+				0D1000000000000000000203 /* Services/Intelligence/MarketIntelligenceService.swift */,
+				0D1000000000000000000204 /* App/AppModel/AppModel+Themes.swift */,
+				0D1000000000000000000205 /* Features/Markets/Components/MarketDynamicsCard.swift */,
+				0D1000000000000000000206 /* Features/Markets/Components/InvestmentThemesSection.swift */,
+				0D1000000000000000000207 /* Features/Markets/Components/PortfolioThemeLensCard.swift */,
+				0D1000000000000000000208 /* Features/Markets/ThemesDirectoryView.swift */,
+				0D1000000000000000000209 /* Features/Markets/ThemeDetailView.swift */,
+				0D2000000000000000000201 /* Models/Assistant/AssistantModels.swift */,
+				0D2000000000000000000202 /* Services/VicuServer/VicuAssistantClient.swift */,
+				0D2000000000000000000203 /* Features/Assistant/AssistantStore.swift */,
+				0D2000000000000000000204 /* Features/Assistant/VicuAssistantSheet.swift */,
+				0D1000000000000000000301 /* Features/Markets/ThemeBriefDetailView.swift */,
+				0D1000000000000000000703 /* DesignSystem/Charts/Treemap/SquarifiedTreemapLayout.swift */,
+				0D1000000000000000000701 /* Features/Markets/ThemeShareSheet.swift */,
+				0D1000000000000000000501 /* Features/Markets/MarketDynamicsDetailView.swift */,
+				0D1000000000000000000601 /* Features/Markets/MarketTemperatureView.swift */,
+				0D1000000000000000000401 /* Models/Markets/StockInsight.swift */,
+				0D1000000000000000000403 /* Features/AssetDetail/Components/AssetInsightPanel.swift */,
+				0D1000000000000000000405 /* Features/AssetDetail/StockInsightDetailView.swift */,
+				0D3000000000000000000107 /* Features/Signals/SymbolSignalView.swift */,
+				0D3000000000000000000115 /* Features/Signals/SignalIntervalSheet.swift */,
+				0D3000000000000000000113 /* Features/Signals/SignalHistoryCard.swift */,
+				0D30000000000000000A0115 /* Features/Signals/SignalPrincipleSection.swift */,
+				0D30000000000000000A0113 /* Features/Signals/ActiveSignalCard.swift */,
+				0D3000000000000000000513 /* Features/Signals/WatchlistBuySignalsView.swift */,
+				0D3000000000000000000105 /* App/AppModel/AppModel+Signals.swift */,
+				0D3000000000000000000103 /* Services/VicuServer/VicuSignalsClient.swift */,
+				0D3000000000000000000101 /* Models/Signals/SymbolSignal.swift */,
+				0D3000000000000000000111 /* Models/Signals/SignalInterval.swift */,
+				0A0F60000000000000000203 /* Features/Markets/MarketIndexProxyPanel.swift */,
+				0A0FA0000000000000000201 /* Features/Search/MarketSearchEngine.swift */,
+				0A0FA0000000000000000202 /* Features/Search/MarketSearchStore.swift */,
+				0A0FA0000000000000000203 /* Features/Search/MarketSearchComponents.swift */,
+				0A0FA0000000000000000204 /* Features/Search/MarketSearchResultsView.swift */,
+				0A0FA00000000000000002A1 /* Features/Search/MarketSearchView.swift */,
+				0A0000000000000000000293 /* Features/Markets/Skeletons/MarketsSkeletons.swift */,
+				0A00000000000000000002D3 /* Features/AssetDetail/Skeletons/AssetSkeletons.swift */,
+				0A7777777777777777777805 /* Features/OptionDetail/Skeletons/OptionDetailSkeletons.swift */,
+				0A00000000000000000002D4 /* Features/Home/Skeletons/HomeSkeletons.swift */,
+				0A7777777777777777777804 /* Features/Watchlists/Skeletons/WatchlistsSkeletons.swift */,
+				0A0000000000000000000287 /* Features/Trade/TradeStore.swift */,
+				0A00000000000000000002D0 /* Features/Trade/TradeOrderConfirmationSheet.swift */,
+				0A0000000000000000000215 /* Features/Trade/TradeView.swift */,
+				0A0000000000000000000216 /* Features/Orders/OrdersView.swift */,
+				0A0000000000000000000265 /* Features/Orders/OrderSummaryListCard.swift */,
+				756B25DA56FB755F45E01B41 /* Features/Orders/OrderStrategyViews.swift */,
+				0A0000000000000000000266 /* Features/Orders/OrdersFilterState.swift */,
+				0A0000000000000000000267 /* Features/Orders/OrdersFilterSheet.swift */,
+				0A90A90A90A90A90A90A9014 /* Features/Orders/OrderModificationSheet.swift */,
+				0A0000000000000000000290 /* Features/Orders/OrderDetailView.swift */,
+				0B2A00000000000000000001 /* Shared/LiveActivities/LiveActivityModels.swift */,
+				0B2A00000000000000000002 /* Shared/LiveActivities/ActivityDesign.swift */,
+				0B2A00000000000000000003 /* Shared/LiveActivities/OrderActivityCard.swift */,
+				0B2A00000000000000000004 /* Shared/LiveActivities/SessionActivityCard.swift */,
+				0B2A00000000000000000005 /* Shared/LiveActivities/VicuDeepLink.swift */,
+				0B2A00000000000000000006 /* Services/LiveActivities/LiveActivityPolicy.swift */,
+				0B2A00000000000000000007 /* Services/LiveActivities/LiveActivityPresentation.swift */,
+				0B2A00000000000000000008 /* Services/LiveActivities/LiveActivitySettings.swift */,
+				0B2A00000000000000000009 /* Services/LiveActivities/LiveActivityCoordinator.swift */,
+				0B2A0000000000000000000A /* Features/LiveActivities/LiveActivityPreviewView.swift */,
+				0B2A0000000000000000000B /* Widgets/VicuLiveActivitiesBundle.swift */,
+				0B2A0000000000000000000C /* Widgets/OrderActivityWidget.swift */,
+				0B2A0000000000000000000D /* Widgets/SessionActivityWidget.swift */,
+				0B2A0000000000000000000E /* vicuTests/LiveActivityTests.swift */,
+				0B0000000000000000000204 /* Widgets/VicuLiveActivities-Info.plist */,
+				0A0000000000000000000218 /* Features/Brokerage/BrokerSettingsView.swift */,
+				0ADE70000000000000000200 /* DevToolkit/DevToolkitModels.swift */,
+				0ADE70000000000000000201 /* DevToolkit/DevToolkitStore.swift */,
+				0ADE70000000000000000202 /* DevToolkit/DevToolkitWindow.swift */,
+				0ADE70000000000000000203 /* DevToolkit/DevToolkitView.swift */,
+				0ADE70000000000000000204 /* DevToolkit/DevToolkitLogin.swift */,
+				0ADE70000000000000000205 /* DevToolkit/DevToolkitEndpoints.swift */,
+				0ADE70000000000000000206 /* DevToolkit/DevToolkitHeaders.swift */,
+				0ADE70000000000000000207 /* DevToolkit/DevToolkitUnlock.swift */,
+				0ADE70000000000000000208 /* DevToolkit/DevToolkitAccess.swift */,
+				0ADE70000000000000000210 /* Diagnostics/DiagnosticsCenter.swift */,
+				0ADE70000000000000000211 /* Diagnostics/AppDiagnostics.swift */,
+				0ADE70000000000000000212 /* Diagnostics/DiagnosticsSectionsView.swift */,
+				0A0000000000000000000247 /* Features/More/MoreView.swift */,
+				0A0000000000000000000249 /* Features/Settings/SettingsView.swift */,
+				0A00000000000000000002F4 /* Features/Notifications/NotificationSettingsView.swift */,
+				0A0000000000000000000219 /* Shared/Utilities/AppFormatting.swift */,
+				0A00000000000000000002C1 /* Shared/Utilities/ErrorCancellation.swift */,
+				0A0000000000000000000246 /* Shared/Layouts/BasicLayout.swift */,
+				0A0000000000000000000221 /* DesignSystem/AppTypography.swift */,
+				0A0F70000000000000000201 /* Models/Caching/OptionDataCache.swift */,
+				0A0F70000000000000000202 /* Models/Caching/SearchDataCache.swift */,
+				0A0F70000000000000000203 /* Models/Caching/MarketAssetCache.swift */,
+				0A0F70000000000000000204 /* Models/Caching/NewsDataCache.swift */,
+				0A0000000000000000000222 /* DesignSystem/AppTheme.swift */,
+				0A0000000000000000000250 /* DesignSystem/AppIcon.swift */,
+				0A0F60000000000000000201 /* DesignSystem/AppImagePipeline.swift */,
+				0A0F6000000000000000A201 /* DesignSystem/SymbolBrandColor.swift */,
+				0A0F6000000000000000B203 /* Features/Home/PortfolioAnalysisView.swift */,
+				0A0F6000000000000000B202 /* Features/Home/HomeAnalysisCard.swift */,
+				0A0F6000000000000000B201 /* Features/Home/HomeHoldingsRingCard.swift */,
+				0A0000000000000000000223 /* DesignSystem/Components/AppSectionHeader.swift */,
+				0A0000000000000000000224 /* DesignSystem/Components/AppMetricRow.swift */,
+				0A0000000000000000000225 /* DesignSystem/Components/AppFilterChip.swift */,
+				0A0000000000000000000291 /* DesignSystem/Components/AppCopyableIdentifier.swift */,
+				0A0000000000000000000296 /* DesignSystem/Components/AppToast.swift */,
+				0A00000000000000000002C2 /* DesignSystem/Components/AppInfiniteScrollView.swift */,
+				0A0000000000000000000261 /* DesignSystem/Components/AppAccountAvatar.swift */,
+				0A0000000000000000000285 /* DesignSystem/Components/SymbolLogoView.swift */,
+				0A0000000000000000000292 /* DesignSystem/Components/MarketSessionTimelineView.swift */,
+				0A0000000000000000000294 /* DesignSystem/Components/AppPriceText.swift */,
+				0A0000000000000000000295 /* DesignSystem/Components/AppRangePicker.swift */,
+				0A0000000000000000000297 /* DesignSystem/Components/AppEmptyStateView.swift */,
+				0A00000000000000000002D2 /* DesignSystem/Components/HoldToConfirmButton.swift */,
+				0A0F8000000000000000020F /* DesignSystem/Components/AppConfirmationSheet.swift */,
+				0C0000000000000000000201 /* PageCacheTests.swift */,
+				0C000000000000000000A201 /* SymbolBrandColorTests.swift */,
+				0C000000000000000000B201 /* HomeHoldingsSegmentsTests.swift */,
+				0C0000000000000000000202 /* AssetPositionSharePerformanceTests.swift */,
+				0C0F60000000000000000203 /* OrderDraftTests.swift */,
+				0C0F80000000000000000201 /* FinancialChartEngineTests.swift */,
+				0A92A92A92A92A92A92A9202 /* DesignSystem/Components/AppScreenHeader.swift */,
+				0A93A93A93A93A93A93A9302 /* DesignSystem/Components/AppSettingsComponents.swift */,
+				0A0F80000000000000000201 /* DesignSystem/Charts/Models/FinancialChartModels.swift */,
+				0A0F80000000000000000202 /* DesignSystem/Charts/Engine/FinancialChartYAxisSolver.swift */,
+				0A0F80000000000000000203 /* DesignSystem/Charts/Engine/FinancialChartCoordinateSystem.swift */,
+				0A0F80000000000000000204 /* DesignSystem/Charts/Engine/FinancialChartDownsampler.swift */,
+				0A0F80000000000000000205 /* DesignSystem/Charts/Engine/FinancialChartViewport.swift */,
+				0A0F80000000000000000206 /* DesignSystem/Charts/Rendering/FinancialChartPathBuilder.swift */,
+				0A0F80000000000000000207 /* DesignSystem/Charts/Rendering/FinancialChartBaseCanvas.swift */,
+				0A0F80000000000000000208 /* DesignSystem/Charts/Rendering/FinancialChartCrosshairOverlay.swift */,
+				0A0F8000000000000000020C /* DesignSystem/Charts/Rendering/FinancialChartMorphCanvas.swift */,
+				0A0F80000000000000000209 /* DesignSystem/Charts/Interaction/FinancialChartGestureOverlay.swift */,
+				0A0F8000000000000000020A /* DesignSystem/Charts/Views/FinancialChartView.swift */,
+				0A0F8000000000000000020D /* DesignSystem/Charts/Options/OptionPayoffModel.swift */,
+				0A0F8000000000000000020E /* DesignSystem/Charts/Options/OptionPayoffChartView.swift */,
+				0A0F8000000000000000020B /* Features/AssetDetail/Chart/AssetIntradaySessionMapper.swift */,
+				0A0F80000000000000000210 /* DesignSystem/Charts/Engine/FinancialChartTradeMarkerLayout.swift */,
+				0A0F80000000000000000211 /* DesignSystem/Charts/Rendering/FinancialChartTradeMarkerRenderer.swift */,
+				0A0F80000000000000000212 /* Features/AssetDetail/Chart/AssetTradeMarkerMapper.swift */,
+				0D3000000000000000000109 /* Features/AssetDetail/Chart/AssetSignalMarkerMapper.swift */,
+				0A90A90A90A90A90A90A9002 /* DesignSystem/Components/QuoteSizeRatioBar.swift */,
+				0A90A90A90A90A90A90A9012 /* DesignSystem/Components/OrderPriceEditorCard.swift */,
+				0A91A91A91A91A91A91A9102 /* DesignSystem/Components/AppMarqueeText.swift */,
+				0A0000000000000000000263 /* Shared/Reactive/RxPolling.swift */,
+				0A0000000000000000000226 /* Localization/L10n.swift */,
+				0A0000000000000000000228 /* Services/API/APIRequest.swift */,
+				0A0000000000000000000229 /* Services/API/APIClient.swift */,
+				0A0000000000000000000236 /* Services/API/APIInterceptors.swift */,
+				0AF100000000000000000201 /* Services/API/APIPaths.swift */,
+				0A0000000000000000000230 /* Services/App/AppServices.swift */,
+				0AF400000000000000000201 /* Services/Configuration/AppConfigurationStore.swift */,
+				0AF400000000000000000203 /* Services/Persistence/SQLiteDatabase.swift */,
+				0AF200000000000000000201 /* Services/PageServices/HomeService.swift */,
+				0AF200000000000000000202 /* Services/PageServices/PortfolioService.swift */,
+				0AF200000000000000000203 /* Services/PageServices/OrdersService.swift */,
+				0AF200000000000000000204 /* Services/PageServices/TradeService.swift */,
+				0AF200000000000000000205 /* Services/PageServices/MarketsService.swift */,
+				0AF200000000000000000206 /* Services/PageServices/WatchlistsService.swift */,
+				0B6A00000000000000000001 /* Services/Notifications/NotificationSettings.swift */,
+				0B6A00000000000000000002 /* Services/Notifications/NotificationPolicy.swift */,
+				0B6A00000000000000000003 /* Services/Notifications/NotificationPresentation.swift */,
+				0B6A00000000000000000004 /* Services/Notifications/NotificationCoordinator.swift */,
+				0B6A00000000000000000005 /* Features/Notifications/NotificationPreviewView.swift */,
+				0B6A00000000000000000006 /* vicuTests/NotificationTests.swift */,
+				0B8A00000000000000000001 /* Services/Signing/DeviceKeyStore.swift */,
+				0B8A00000000000000000002 /* Services/Signing/RequestSigner.swift */,
+				0B8A00000000000000000003 /* Services/Signing/SigningAuthError.swift */,
+				0B8A00000000000000000004 /* Services/Signing/RequestSigningInterceptor.swift */,
+				0B8A00000000000000000005 /* vicuTests/RequestSigningTests.swift */,
+				0BA000000000000000000201 /* Models/Credentials/VicuSessionModels.swift */,
+				0BA000000000000000000202 /* Services/Credentials/KeychainVicuSessionStore.swift */,
+				0BA000000000000000000203 /* Services/VicuServer/VicuServerClient.swift */,
+				0BA000000000000000000204 /* Services/VicuServer/VicuAuthClient.swift */,
+				C0D300000000000000000202,
+				C0D300000000000000000206,
+				C0D300000000000000000205,
+				C0D300000000000000000204,
+				C0D300000000000000000203,
+				C0D3000000000000000002A1,
+				C0D300000000000000000201,
+				0BA000000000000000000205 /* Services/VicuServer/VicuTradingClient.swift */,
+				0BA000000000000000000206 /* Services/VicuServer/VicuMarketClient.swift */,
+				0BA000000000000000000207 /* Services/VicuServer/VicuMarketStreamClient.swift */,
+				0BA000000000000000000208 /* Services/Broker/BrokerGateway.swift */,
+				0E1000000000000000001030 /* BrokerKit/BrokerMark.swift */,
+				0E1000000000000000001024 /* Brokers/Longbridge/LongbridgeFundsSection.swift */,
+				0E1000000000000000001023 /* Brokers/Longbridge/LongbridgeFunds.swift */,
+				0E1000000000000000001022 /* Brokers/Alpaca/AlpacaAccountSection.swift */,
+				0E1000000000000000001021 /* BrokerKit/BrokerSectionStore.swift */,
+				0E1000000000000000001020 /* BrokerKit/BrokerCoreServices.swift */,
+				0E1000000000000000001013 /* Features/Home/AccountStore.swift */,
+				0E1000000000000000001012 /* Services/Brokerage/BrokerageClient.swift */,
+				0E1000000000000000001011 /* Services/Brokerage/BrokerageModels.swift */,
+				0E1000000000000000001010 /* Services/Brokerage/BrokerRPC.swift */,
+				0E1000000000000000001009 /* App/BrokerModules.swift */,
+				0E1000000000000000001008 /* Brokers/Longbridge/LongbridgeModule.swift */,
+				0E1000000000000000001007 /* Brokers/Alpaca/AlpacaModule.swift */,
+				0E1000000000000000001006 /* BrokerKit/BrokerRuntime.swift */,
+				0E1000000000000000001005 /* BrokerKit/BrokerCatalog.swift */,
+				0E1000000000000000001004 /* BrokerKit/BrokerModule.swift */,
+				0E1000000000000000001003 /* BrokerKit/FeatureFlags.swift */,
+				0E1000000000000000001002 /* BrokerKit/BrokerSlot.swift */,
+				0E1000000000000000001001 /* BrokerKit/BrokerFeature.swift */,
+				0BA000000000000000000209 /* Services/Auth/AlpacaOAuthCoordinator.swift */,
+				0BA00000000000000000020B /* Features/Brokerage/OAuthReconnectSheet.swift */,
+				0BA00000000000000000020D /* vicuTests/BrokerAbstractionTests.swift */,
+				0AF5A00000000000000002A4 /* vicuTests/OptionStrategyTests.swift */,
+				0ADE70000000000000000209 /* vicuTests/DevToolkitAccessTests.swift */,
+				0A0000000000000000000232 /* Features/Home/HomeHeroView.swift */,
+				0A0000000000000000000233 /* Features/Home/AccountMetricsView.swift */,
+				0A0000000000000000000264 /* Features/Home/RecentOrdersSummaryView.swift */,
+				0A0000000000000000000220 /* Resources/Assets.xcassets */,
+				0AC0000000000000000C0001 /* Resources/AppIcon.icon */,
+				0AC0000000000000000C0005 /* Resources/AppIconDev.icon */,
+				0AC0000000000000000C0003 /* Resources/PrivacyInfo.xcprivacy */,
+				0A0000000000000000000227 /* Resources/Localizable.xcstrings */,
+			);
+			sourceTree = "<group>";
+		};
+		0A0000000000000000000503 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0A0000000000000000000301 /* vicu.app */,
+				0B0000000000000000000301 /* VicuLiveActivities.appex */,
+				0C0FA0000000000000000301 /* vicuTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+
+		0A0000000000000000000505 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				0A0000000000000000000201 /* VicuApp.swift */,
+				0A0000000000000000000506 /* AppModel */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		0A0000000000000000000506 /* AppModel */ = {
+			isa = PBXGroup;
+			children = (
+				0A0000000000000000000202 /* AppModel.swift */,
+				0A00000000000000000002F8 /* AppModel+Credentials.swift */,
+				0A00000000000000000002FA /* AppModel+Markets.swift */,
+				0A00000000000000000002F7 /* AppModel+Navigation.swift */,
+				0A00000000000000000002F9 /* AppModel+Portfolio.swift */,
+				0A00000000000000000002FB /* AppModel+Realtime.swift */,
+				0A00000000000000000002FC /* AppModel+Utilities.swift */,
+				0A7777777777777777777801 /* AppModel+Watchlists.swift */,
+				0BA00000000000000000020A /* AppModel+OAuth.swift */,
+			);
+			path = AppModel;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0A0000000000000000000601 /* vicu */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0A0000000000000000000702 /* Build configuration list for PBXNativeTarget "vicu" */;
+			buildPhases = (
+				0A0000000000000000000801 /* Sources */,
+				0A0000000000000000000401 /* Frameworks */,
+				0A0000000000000000000802 /* Resources */,
+				0B0000000000000000000803 /* Embed App Extensions */,
+				0A0F99000000000000000804 /* Inject Debug Git SHA */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0B0000000000000000000902 /* PBXTargetDependency */,
+			);
+			name = vicu;
+			packageProductDependencies = (
+				0A0000000000000000000270 /* RxSwift */,
+				0A0F40000000000000000271 /* Nuke */,
+				0A0F40000000000000000272 /* NukeUI */,
+			);
+			productName = vicu;
+			productReference = 0A0000000000000000000301 /* vicu.app */;
+			productType = "com.apple.product-type.application";
+		};
+		0B0000000000000000000601 /* VicuLiveActivities */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0B0000000000000000000701 /* Build configuration list for PBXNativeTarget "VicuLiveActivities" */;
+			buildPhases = (
+				0B0000000000000000000801 /* Sources */,
+				0B0000000000000000000401 /* Frameworks */,
+				0B0000000000000000000802 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VicuLiveActivities;
+			packageProductDependencies = (
+			);
+			productName = VicuLiveActivities;
+			productReference = 0B0000000000000000000301 /* VicuLiveActivities.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		0C0FA0000000000000000501 /* vicuTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0C0FA0000000000000000701 /* Build configuration list for PBXNativeTarget "vicuTests" */;
+			buildPhases = (
+				0C0FA0000000000000000401 /* Sources */,
+				0C0FA0000000000000000402 /* Frameworks */,
+				0C0FA0000000000000000403 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0C0FA0000000000000000901 /* PBXTargetDependency */,
+			);
+			name = vicuTests;
+			packageProductDependencies = (
+			);
+			productName = vicuTests;
+			productReference = 0C0FA0000000000000000301 /* vicuTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0A0000000000000000000901 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					0A0000000000000000000601 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					0B0000000000000000000601 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+				};
+			};
+			buildConfigurationList = 0A0000000000000000000701 /* Build configuration list for PBXProject "vicu" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 0A0000000000000000000501;
+			packageReferences = (
+				0A0000000000000000000370 /* XCRemoteSwiftPackageReference "RxSwift" */,
+				0A0F40000000000000000371 /* XCRemoteSwiftPackageReference "Nuke" */,
+			);
+			productRefGroup = 0A0000000000000000000503 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0A0000000000000000000601 /* vicu */,
+				0B0000000000000000000601 /* VicuLiveActivities */,
+				0C0FA0000000000000000501 /* vicuTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0A0000000000000000000802 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A0000000000000000000120 /* Resources/Assets.xcassets in Resources */,
+				0AC0000000000000000C0002 /* Resources/AppIcon.icon in Resources */,
+				0AC0000000000000000C0006 /* Resources/AppIconDev.icon in Resources */,
+				0AC0000000000000000C0004 /* Resources/PrivacyInfo.xcprivacy in Resources */,
+				0A0000000000000000000127 /* Resources/Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0B0000000000000000000802 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0B0000000000000000000120 /* Resources/Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0C0FA0000000000000000403 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0A0F99000000000000000804 /* Inject Debug Git SHA */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Inject Debug Git SHA";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"${CONFIGURATION}\" != \"Debug\" ]; then\n  exit 0\nfi\nSHA=$(git -C \"${SRCROOT}\" rev-parse --short HEAD 2>/dev/null || true)\nPLIST=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nif [ -f \"${PLIST}\" ]; then\n  if [ -n \"${SHA}\" ]; then\n    /usr/libexec/PlistBuddy -c \"Delete :VicuBuildGitSHA\" \"${PLIST}\" >/dev/null 2>&1 || true\n    /usr/libexec/PlistBuddy -c \"Add :VicuBuildGitSHA string ${SHA}\" \"${PLIST}\"\n  fi\n  /usr/libexec/PlistBuddy -c \"Delete :VicuDevLoginBaseURL\" \"${PLIST}\" >/dev/null 2>&1 || true\n  if [ -n \"${VICU_DEV_LOGIN_BASE_URL}\" ]; then\n    /usr/libexec/PlistBuddy -c \"Add :VicuDevLoginBaseURL string ${VICU_DEV_LOGIN_BASE_URL}\" \"${PLIST}\"\n  fi\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0A0000000000000000000801 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A0000000000000000000101 /* VicuApp.swift in Sources */,
+				0A0000000000000000000102 /* AppModel.swift in Sources */,
+				0A00000000000000000001F5 /* Models/Credentials/CredentialModels.swift in Sources */,
+				0A00000000000000000001F6 /* Models/Caching/AppModelCacheKeys.swift in Sources */,
+				0A00000000000000000001F7 /* AppModel+Navigation.swift in Sources */,
+				0A00000000000000000001F8 /* AppModel+Credentials.swift in Sources */,
+				0A00000000000000000001F9 /* AppModel+Portfolio.swift in Sources */,
+				0A00000000000000000001FA /* AppModel+Markets.swift in Sources */,
+				0A00000000000000000001FB /* AppModel+Realtime.swift in Sources */,
+				0A00000000000000000001FC /* AppModel+Utilities.swift in Sources */,
+				0A7777777777777777777701 /* AppModel+Watchlists.swift in Sources */,
+				0A00000000000000000001FD /* Models/Orders/OrdersListRequest.swift in Sources */,
+				02DAF9454BAC9D15D1CA93E7 /* Models/Orders/OrderOptionStrategy.swift in Sources */,
+				0A00000000000000000001FE /* Models/Trade/TradeSubmitResult.swift in Sources */,
+				0A00000000000000000001FF /* Shared/Utilities/APIClientError+Authentication.swift in Sources */,
+				0A0000000000000000000103 /* Models/Navigation/AppTab.swift in Sources */,
+				0A0000000000000000000104 /* Models/LoadState.swift in Sources */,
+				0A0000000000000000000105 /* Models/TradeEnvironment.swift in Sources */,
+				0A0000000000000000000151 /* Models/AppLanguage.swift in Sources */,
+				0A0000000000000000000148 /* Models/AppearanceMode.swift in Sources */,
+				0A0F30000000000000000101 /* Services/Alpaca/Models/AlpacaAccountModels.swift in Sources */,
+				0A0F30000000000000000201 /* Services/Brokerage/Holding.swift in Sources */,
+				0A0F30000000000000000301 /* Services/Alpaca/Models/AlpacaOrderModels.swift in Sources */,
+				0A0F30000000000000000401 /* Services/Alpaca/Models/AlpacaAssetModels.swift in Sources */,
+				0A0F30000000000000000501 /* Services/Alpaca/Models/AlpacaMarketModels.swift in Sources */,
+				0A0F30000000000000000601 /* Services/Alpaca/Models/AlpacaStockDataModels.swift in Sources */,
+				0A0F30000000000000000701 /* Services/Alpaca/Models/AlpacaOptionModels.swift in Sources */,
+				0A0F30000000000000000801 /* Services/Alpaca/Models/AlpacaNewsModels.swift in Sources */,
+				0A0F30000000000000000901 /* Services/Alpaca/Models/AlpacaPortfolioModels.swift in Sources */,
+				0A0000000000000000000108 /* Models/OrderDraft.swift in Sources */,
+				0A0000000000000000000181 /* Services/Alpaca/AlpacaRealtimeModels.swift in Sources */,
+				0A0000000000000000000113 /* Features/Home/HomeView.swift in Sources */,
+				0A0F90000000000000000101 /* Models/Portfolio/PortfolioIntelligence.swift in Sources */,
+				0A0F90000000000000000102 /* Services/Intelligence/PortfolioIntelligenceService.swift in Sources */,
+				0A0F90000000000000000103 /* Features/Home/HomeOverviewMetricsCard.swift in Sources */,
+				0A0000000000000000000160 /* Features/Home/AccountView.swift in Sources */,
+				0A0000000000000000000168 /* Features/Home/AccountActivityView.swift in Sources */,
+				0A0000000000000000000162 /* Features/Home/HomeAccountPolling.swift in Sources */,
+				0A0000000000000000000183 /* Features/AssetDetail/AssetDetailStore.swift in Sources */,
+				0A0FB0000000000000000101 /* Features/AssetDetail/Store/AssetDetailRealtimeBatch.swift in Sources */,
+				0A0FB0000000000000000102 /* Features/AssetDetail/Store/AssetDetailBarSeries.swift in Sources */,
+				0A0F60000000000000000102 /* Features/AssetDetail/AssetDetailServicing.swift in Sources */,
+				0A0000000000000000000184 /* Features/AssetDetail/AssetDetailView.swift in Sources */,
+				0A0FB0000000000000000103 /* Features/AssetDetail/Components/AssetDetailSharedComponents.swift in Sources */,
+				0A0FB0000000000000000104 /* Features/AssetDetail/Components/AssetDetailChrome.swift in Sources */,
+				0A0FB0000000000000000105 /* Features/AssetDetail/Components/AssetDetailHeroAndChart.swift in Sources */,
+				0A0FB0000000000000000106 /* Features/AssetDetail/Components/AssetDetailPanels.swift in Sources */,
+				0A0FB0000000000000000107 /* Features/AssetDetail/Navigation/InteractivePopGestureRestorer.swift in Sources */,
+				0A0000000000000000000186 /* Features/AssetDetail/AssetDetailChart.swift in Sources */,
+				0A00000000000000000001E0 /* Features/AssetDetail/AssetNewsSheet.swift in Sources */,
+				0A00000000000000000001E1 /* Features/AssetDetail/AssetOptionsSheet.swift in Sources */,
+				0A00000000000000000001E2 /* Features/AssetDetail/AssetOptionsStore.swift in Sources */,
+				0A00000000000000000001E3 /* Features/AssetDetail/AssetOptionsModels.swift in Sources */,
+				0A00000000000000000001E4 /* Features/OptionDetail/OptionDetailView.swift in Sources */,
+				0A00000000000000000001E5 /* Features/OptionDetail/OptionDetailStore.swift in Sources */,
+				0A00000000000000000001E6 /* Features/OptionDetail/OptionDetailModels.swift in Sources */,
+				0A00000000000000000001E7 /* Features/OptionDetail/OptionTradeView.swift in Sources */,
+				0A0000000000000000000199 /* Features/AssetDetail/AssetLevelOneBook.swift in Sources */,
+				0A00000000000000000001A0 /* Features/AssetDetail/AssetPositionShareSheet.swift in Sources */,
+				0A00000000000000000001A1 /* Features/AssetDetail/AssetShareSheet.swift in Sources */,
+				0A00000000000000000001A2 /* Features/AssetDetail/AssetShareSupport.swift in Sources */,
+				0A00000000000000000001B0 /* Features/Positions/PositionDetailView.swift in Sources */,
+				0A00000000000000000001B1 /* Features/Positions/PositionsView.swift in Sources */,
+				0AF5A00000000000000001A1 /* Models/Options/OptionStrategy.swift in Sources */,
+				0AF5A00000000000000001A2 /* Features/Positions/OptionStrategySupport.swift in Sources */,
+				0AF5A00000000000000001A3 /* Features/Positions/OptionStrategyDetailView.swift in Sources */,
+				0AF5A0000000000000000AB1 /* Features/Positions/OptionStrategyShareSheet.swift in Sources */,
+				0A00000000000000000001B2 /* Features/Positions/PositionCategorySupport.swift in Sources */,
+				0A00000000000000000001B3 /* Features/Positions/PositionsShareSheet.swift in Sources */,
+				0A7777777777777777777702 /* Features/Watchlists/WatchlistsStore.swift in Sources */,
+				0A7777777777777777777703 /* Features/Watchlists/WatchlistsView.swift in Sources */,
+				0A0000000000000000000192 /* DesignSystem/Components/MarketSessionTimelineView.swift in Sources */,
+				0A0000000000000000000114 /* Features/Markets/MarketsView.swift in Sources */,
+				0D1000000000000000000101 /* Models/Markets/InvestmentTheme.swift in Sources */,
+				0D1000000000000000000102 /* Services/VicuServer/VicuThemeClient.swift in Sources */,
+				0A0FA00000000000000001A2 /* Services/VicuServer/VicuCompanyClient.swift in Sources */,
+				0D100000000000000000010C /* Services/VicuServer/VicuMarketIntelligenceClient.swift in Sources */,
+				0D1000000000000000000103 /* Services/Intelligence/MarketIntelligenceService.swift in Sources */,
+				0D1000000000000000000104 /* App/AppModel/AppModel+Themes.swift in Sources */,
+				0D1000000000000000000105 /* Features/Markets/Components/MarketDynamicsCard.swift in Sources */,
+				0D1000000000000000000106 /* Features/Markets/Components/InvestmentThemesSection.swift in Sources */,
+				0D1000000000000000000107 /* Features/Markets/Components/PortfolioThemeLensCard.swift in Sources */,
+				0D1000000000000000000108 /* Features/Markets/ThemesDirectoryView.swift in Sources */,
+				0D1000000000000000000109 /* Features/Markets/ThemeDetailView.swift in Sources */,
+				0D2000000000000000000101 /* Models/Assistant/AssistantModels.swift in Sources */,
+				0D2000000000000000000102 /* Services/VicuServer/VicuAssistantClient.swift in Sources */,
+				0D2000000000000000000103 /* Features/Assistant/AssistantStore.swift in Sources */,
+				0D2000000000000000000104 /* Features/Assistant/VicuAssistantSheet.swift in Sources */,
+				0D1000000000000000000300 /* Features/Markets/ThemeBriefDetailView.swift in Sources */,
+				0D1000000000000000000702 /* DesignSystem/Charts/Treemap/SquarifiedTreemapLayout.swift in Sources */,
+				0D1000000000000000000700 /* Features/Markets/ThemeShareSheet.swift in Sources */,
+				0D1000000000000000000500 /* Features/Markets/MarketDynamicsDetailView.swift in Sources */,
+				0D1000000000000000000600 /* Features/Markets/MarketTemperatureView.swift in Sources */,
+				0D1000000000000000000400 /* Models/Markets/StockInsight.swift in Sources */,
+				0D1000000000000000000402 /* Features/AssetDetail/Components/AssetInsightPanel.swift in Sources */,
+				0D1000000000000000000404 /* Features/AssetDetail/StockInsightDetailView.swift in Sources */,
+				0D3000000000000000000106 /* Features/Signals/SymbolSignalView.swift in Sources */,
+				0D3000000000000000000114 /* Features/Signals/SignalIntervalSheet.swift in Sources */,
+				0D3000000000000000000112 /* Features/Signals/SignalHistoryCard.swift in Sources */,
+				0D30000000000000000A0114 /* Features/Signals/SignalPrincipleSection.swift in Sources */,
+				0D30000000000000000A0112 /* Features/Signals/ActiveSignalCard.swift in Sources */,
+				0D3000000000000000000512 /* Features/Signals/WatchlistBuySignalsView.swift in Sources */,
+				0D3000000000000000000104 /* App/AppModel/AppModel+Signals.swift in Sources */,
+				0D3000000000000000000102 /* Services/VicuServer/VicuSignalsClient.swift in Sources */,
+				0D3000000000000000000100 /* Models/Signals/SymbolSignal.swift in Sources */,
+				0D3000000000000000000110 /* Models/Signals/SignalInterval.swift in Sources */,
+				0A0F60000000000000000103 /* Features/Markets/MarketIndexProxyPanel.swift in Sources */,
+				0A0FA0000000000000000101 /* Features/Search/MarketSearchEngine.swift in Sources */,
+				0A0FA0000000000000000102 /* Features/Search/MarketSearchStore.swift in Sources */,
+				0A0FA0000000000000000103 /* Features/Search/MarketSearchComponents.swift in Sources */,
+				0A0FA0000000000000000104 /* Features/Search/MarketSearchResultsView.swift in Sources */,
+				0A0FA00000000000000001A1 /* Features/Search/MarketSearchView.swift in Sources */,
+				0A0000000000000000000193 /* Features/Markets/Skeletons/MarketsSkeletons.swift in Sources */,
+				0A00000000000000000001D3 /* Features/AssetDetail/Skeletons/AssetSkeletons.swift in Sources */,
+				0A7777777777777777777705 /* Features/OptionDetail/Skeletons/OptionDetailSkeletons.swift in Sources */,
+				0A00000000000000000001D4 /* Features/Home/Skeletons/HomeSkeletons.swift in Sources */,
+				0A7777777777777777777704 /* Features/Watchlists/Skeletons/WatchlistsSkeletons.swift in Sources */,
+				0A0000000000000000000187 /* Features/Trade/TradeStore.swift in Sources */,
+				0A00000000000000000001D0 /* Features/Trade/TradeOrderConfirmationSheet.swift in Sources */,
+				0A0000000000000000000115 /* Features/Trade/TradeView.swift in Sources */,
+				0A0000000000000000000116 /* Features/Orders/OrdersView.swift in Sources */,
+				0A0000000000000000000165 /* Features/Orders/OrderSummaryListCard.swift in Sources */,
+				3F57D0BD0939F340C8749098 /* Features/Orders/OrderStrategyViews.swift in Sources */,
+				0A0000000000000000000166 /* Features/Orders/OrdersFilterState.swift in Sources */,
+				0A0000000000000000000167 /* Features/Orders/OrdersFilterSheet.swift in Sources */,
+				0A0000000000000000000190 /* Features/Orders/OrderDetailView.swift in Sources */,
+				0A0000000000000000000118 /* Features/Brokerage/BrokerSettingsView.swift in Sources */,
+				0ADE70000000000000000100 /* DevToolkit/DevToolkitModels.swift in Sources */,
+				0ADE70000000000000000101 /* DevToolkit/DevToolkitStore.swift in Sources */,
+				0ADE70000000000000000102 /* DevToolkit/DevToolkitWindow.swift in Sources */,
+				0ADE70000000000000000103 /* DevToolkit/DevToolkitView.swift in Sources */,
+				0ADE70000000000000000104 /* DevToolkit/DevToolkitLogin.swift in Sources */,
+				0ADE70000000000000000105 /* DevToolkit/DevToolkitEndpoints.swift in Sources */,
+				0ADE70000000000000000106 /* DevToolkit/DevToolkitHeaders.swift in Sources */,
+				0ADE70000000000000000107 /* DevToolkit/DevToolkitUnlock.swift in Sources */,
+				0ADE70000000000000000108 /* DevToolkit/DevToolkitAccess.swift in Sources */,
+				0ADE70000000000000000110 /* Diagnostics/DiagnosticsCenter.swift in Sources */,
+				0ADE70000000000000000111 /* Diagnostics/AppDiagnostics.swift in Sources */,
+				0ADE70000000000000000112 /* Diagnostics/DiagnosticsSectionsView.swift in Sources */,
+				0A0000000000000000000119 /* Shared/Utilities/AppFormatting.swift in Sources */,
+				0A00000000000000000001C1 /* Shared/Utilities/ErrorCancellation.swift in Sources */,
+				0A0000000000000000000121 /* DesignSystem/AppTypography.swift in Sources */,
+				0A0F70000000000000000101 /* Models/Caching/OptionDataCache.swift in Sources */,
+				0A0F70000000000000000102 /* Models/Caching/SearchDataCache.swift in Sources */,
+				0A0F70000000000000000103 /* Models/Caching/MarketAssetCache.swift in Sources */,
+				0A0F70000000000000000104 /* Models/Caching/NewsDataCache.swift in Sources */,
+				0A0000000000000000000122 /* DesignSystem/AppTheme.swift in Sources */,
+				0A0000000000000000000150 /* DesignSystem/AppIcon.swift in Sources */,
+				0A0F60000000000000000101 /* DesignSystem/AppImagePipeline.swift in Sources */,
+				0A0F6000000000000000A101 /* DesignSystem/SymbolBrandColor.swift in Sources */,
+				0A0F6000000000000000B103 /* Features/Home/PortfolioAnalysisView.swift in Sources */,
+				0A0F6000000000000000B102 /* Features/Home/HomeAnalysisCard.swift in Sources */,
+				0A0F6000000000000000B101 /* Features/Home/HomeHoldingsRingCard.swift in Sources */,
+				0A0000000000000000000123 /* DesignSystem/Components/AppSectionHeader.swift in Sources */,
+				0A0000000000000000000124 /* DesignSystem/Components/AppMetricRow.swift in Sources */,
+				0A0000000000000000000125 /* DesignSystem/Components/AppFilterChip.swift in Sources */,
+				0A0000000000000000000191 /* DesignSystem/Components/AppCopyableIdentifier.swift in Sources */,
+				0A0000000000000000000196 /* DesignSystem/Components/AppToast.swift in Sources */,
+				0A00000000000000000001C2 /* DesignSystem/Components/AppInfiniteScrollView.swift in Sources */,
+				0A0000000000000000000161 /* DesignSystem/Components/AppAccountAvatar.swift in Sources */,
+				0A0000000000000000000185 /* DesignSystem/Components/SymbolLogoView.swift in Sources */,
+				0A0000000000000000000194 /* DesignSystem/Components/AppPriceText.swift in Sources */,
+				0A0000000000000000000195 /* DesignSystem/Components/AppRangePicker.swift in Sources */,
+				0A0000000000000000000197 /* DesignSystem/Components/AppEmptyStateView.swift in Sources */,
+				0A00000000000000000001D2 /* DesignSystem/Components/HoldToConfirmButton.swift in Sources */,
+				0A0F8000000000000000010F /* DesignSystem/Components/AppConfirmationSheet.swift in Sources */,
+				0A92A92A92A92A92A92A9201 /* DesignSystem/Components/AppScreenHeader.swift in Sources */,
+				0A93A93A93A93A93A93A9301 /* DesignSystem/Components/AppSettingsComponents.swift in Sources */,
+				0A0F80000000000000000101 /* DesignSystem/Charts/Models/FinancialChartModels.swift in Sources */,
+				0A0F80000000000000000102 /* DesignSystem/Charts/Engine/FinancialChartYAxisSolver.swift in Sources */,
+				0A0F80000000000000000103 /* DesignSystem/Charts/Engine/FinancialChartCoordinateSystem.swift in Sources */,
+				0A0F80000000000000000104 /* DesignSystem/Charts/Engine/FinancialChartDownsampler.swift in Sources */,
+				0A0F80000000000000000105 /* DesignSystem/Charts/Engine/FinancialChartViewport.swift in Sources */,
+				0A0F80000000000000000106 /* DesignSystem/Charts/Rendering/FinancialChartPathBuilder.swift in Sources */,
+				0A0F80000000000000000107 /* DesignSystem/Charts/Rendering/FinancialChartBaseCanvas.swift in Sources */,
+				0A0F80000000000000000108 /* DesignSystem/Charts/Rendering/FinancialChartCrosshairOverlay.swift in Sources */,
+				0A0F8000000000000000010C /* DesignSystem/Charts/Rendering/FinancialChartMorphCanvas.swift in Sources */,
+				0A0F80000000000000000109 /* DesignSystem/Charts/Interaction/FinancialChartGestureOverlay.swift in Sources */,
+				0A0F8000000000000000010A /* DesignSystem/Charts/Views/FinancialChartView.swift in Sources */,
+				0A0F8000000000000000010D /* DesignSystem/Charts/Options/OptionPayoffModel.swift in Sources */,
+				0A0F8000000000000000010E /* DesignSystem/Charts/Options/OptionPayoffChartView.swift in Sources */,
+				0A0F8000000000000000010B /* Features/AssetDetail/Chart/AssetIntradaySessionMapper.swift in Sources */,
+				0A0F80000000000000000110 /* DesignSystem/Charts/Engine/FinancialChartTradeMarkerLayout.swift in Sources */,
+				0A0F80000000000000000111 /* DesignSystem/Charts/Rendering/FinancialChartTradeMarkerRenderer.swift in Sources */,
+				0A0F80000000000000000112 /* Features/AssetDetail/Chart/AssetTradeMarkerMapper.swift in Sources */,
+				0D3000000000000000000108 /* Features/AssetDetail/Chart/AssetSignalMarkerMapper.swift in Sources */,
+				0A90A90A90A90A90A90A9001 /* DesignSystem/Components/QuoteSizeRatioBar.swift in Sources */,
+				0A90A90A90A90A90A90A9011 /* DesignSystem/Components/OrderPriceEditorCard.swift in Sources */,
+				0A90A90A90A90A90A90A9013 /* Features/Orders/OrderModificationSheet.swift in Sources */,
+				0A91A91A91A91A91A91A9101 /* DesignSystem/Components/AppMarqueeText.swift in Sources */,
+				0A0000000000000000000163 /* Shared/Reactive/RxPolling.swift in Sources */,
+				0A0000000000000000000126 /* Localization/L10n.swift in Sources */,
+				0A0000000000000000000128 /* Services/API/APIRequest.swift in Sources */,
+				0A0000000000000000000129 /* Services/API/APIClient.swift in Sources */,
+				0A0000000000000000000136 /* Services/API/APIInterceptors.swift in Sources */,
+				0AF100000000000000000101 /* Services/API/APIPaths.swift in Sources */,
+				0A0000000000000000000130 /* Services/App/AppServices.swift in Sources */,
+				0AF400000000000000000101 /* Services/Configuration/AppConfigurationStore.swift in Sources */,
+				0AF400000000000000000103 /* Services/Persistence/SQLiteDatabase.swift in Sources */,
+				0AF200000000000000000101 /* Services/PageServices/HomeService.swift in Sources */,
+				0AF200000000000000000102 /* Services/PageServices/PortfolioService.swift in Sources */,
+				0AF200000000000000000103 /* Services/PageServices/OrdersService.swift in Sources */,
+				0AF200000000000000000104 /* Services/PageServices/TradeService.swift in Sources */,
+				0AF200000000000000000105 /* Services/PageServices/MarketsService.swift in Sources */,
+				0AF200000000000000000106 /* Services/PageServices/WatchlistsService.swift in Sources */,
+				0B7A00000000000000000001 /* Services/Notifications/NotificationSettings.swift in Sources */,
+				0B7A00000000000000000002 /* Services/Notifications/NotificationPolicy.swift in Sources */,
+				0B7A00000000000000000003 /* Services/Notifications/NotificationPresentation.swift in Sources */,
+				0B7A00000000000000000004 /* Services/Notifications/NotificationCoordinator.swift in Sources */,
+				0B7A00000000000000000005 /* Features/Notifications/NotificationPreviewView.swift in Sources */,
+				0A0000000000000000000146 /* Shared/Layouts/BasicLayout.swift in Sources */,
+				0A0000000000000000000147 /* Features/More/MoreView.swift in Sources */,
+				0A0000000000000000000149 /* Features/Settings/SettingsView.swift in Sources */,
+				0A00000000000000000001F4 /* Features/Notifications/NotificationSettingsView.swift in Sources */,
+				0A0000000000000000000132 /* Features/Home/HomeHeroView.swift in Sources */,
+				0A0000000000000000000133 /* Features/Home/AccountMetricsView.swift in Sources */,
+				0A0000000000000000000164 /* Features/Home/RecentOrdersSummaryView.swift in Sources */,
+				0A0000000000000000000135 /* Models/Portfolio/PortfolioState.swift in Sources */,
+				0B3A00000000000000000001 /* Shared/LiveActivities/LiveActivityModels.swift in Sources */,
+				0B3A00000000000000000002 /* Shared/LiveActivities/ActivityDesign.swift in Sources */,
+				0B3A00000000000000000003 /* Shared/LiveActivities/OrderActivityCard.swift in Sources */,
+				0B3A00000000000000000004 /* Shared/LiveActivities/SessionActivityCard.swift in Sources */,
+				0B3A00000000000000000005 /* Shared/LiveActivities/VicuDeepLink.swift in Sources */,
+				0B3A00000000000000000006 /* Services/LiveActivities/LiveActivityPolicy.swift in Sources */,
+				0B3A00000000000000000007 /* Services/LiveActivities/LiveActivityPresentation.swift in Sources */,
+				0B3A00000000000000000008 /* Services/LiveActivities/LiveActivitySettings.swift in Sources */,
+				0B3A00000000000000000009 /* Services/LiveActivities/LiveActivityCoordinator.swift in Sources */,
+				0B3A0000000000000000000A /* Features/LiveActivities/LiveActivityPreviewView.swift in Sources */,
+				0B9A00000000000000000001 /* Services/Signing/DeviceKeyStore.swift in Sources */,
+				0B9A00000000000000000002 /* Services/Signing/RequestSigner.swift in Sources */,
+				0B9A00000000000000000003 /* Services/Signing/SigningAuthError.swift in Sources */,
+				0B9A00000000000000000004 /* Services/Signing/RequestSigningInterceptor.swift in Sources */,
+				0BA000000000000000000101 /* Models/Credentials/VicuSessionModels.swift in Sources */,
+				0BA000000000000000000102 /* Services/Credentials/KeychainVicuSessionStore.swift in Sources */,
+				0BA000000000000000000103 /* Services/VicuServer/VicuServerClient.swift in Sources */,
+				0BA000000000000000000104 /* Services/VicuServer/VicuAuthClient.swift in Sources */,
+				C0D300000000000000000102,
+				C0D300000000000000000106,
+				C0D300000000000000000105,
+				C0D300000000000000000104,
+				C0D300000000000000000103,
+				C0D3000000000000000001A1,
+				C0D300000000000000000101,
+				0BA000000000000000000105 /* Services/VicuServer/VicuTradingClient.swift in Sources */,
+				0BA000000000000000000106 /* Services/VicuServer/VicuMarketClient.swift in Sources */,
+				0BA000000000000000000107 /* Services/VicuServer/VicuMarketStreamClient.swift in Sources */,
+				0BA000000000000000000108 /* Services/Broker/BrokerGateway.swift in Sources */,
+				0E1000000000000000000030 /* BrokerKit/BrokerMark.swift in Sources */,
+				0E1000000000000000000024 /* Brokers/Longbridge/LongbridgeFundsSection.swift in Sources */,
+				0E1000000000000000000023 /* Brokers/Longbridge/LongbridgeFunds.swift in Sources */,
+				0E1000000000000000000022 /* Brokers/Alpaca/AlpacaAccountSection.swift in Sources */,
+				0E1000000000000000000021 /* BrokerKit/BrokerSectionStore.swift in Sources */,
+				0E1000000000000000000020 /* BrokerKit/BrokerCoreServices.swift in Sources */,
+				0E1000000000000000000013 /* Features/Home/AccountStore.swift in Sources */,
+				0E1000000000000000000012 /* Services/Brokerage/BrokerageClient.swift in Sources */,
+				0E1000000000000000000011 /* Services/Brokerage/BrokerageModels.swift in Sources */,
+				0E1000000000000000000010 /* Services/Brokerage/BrokerRPC.swift in Sources */,
+				0E1000000000000000000009 /* App/BrokerModules.swift in Sources */,
+				0E1000000000000000000008 /* Brokers/Longbridge/LongbridgeModule.swift in Sources */,
+				0E1000000000000000000007 /* Brokers/Alpaca/AlpacaModule.swift in Sources */,
+				0E1000000000000000000006 /* BrokerKit/BrokerRuntime.swift in Sources */,
+				0E1000000000000000000005 /* BrokerKit/BrokerCatalog.swift in Sources */,
+				0E1000000000000000000004 /* BrokerKit/BrokerModule.swift in Sources */,
+				0E1000000000000000000003 /* BrokerKit/FeatureFlags.swift in Sources */,
+				0E1000000000000000000002 /* BrokerKit/BrokerSlot.swift in Sources */,
+				0E1000000000000000000001 /* BrokerKit/BrokerFeature.swift in Sources */,
+				0BA000000000000000000109 /* Services/Auth/AlpacaOAuthCoordinator.swift in Sources */,
+				0BA00000000000000000010A /* AppModel+OAuth.swift in Sources */,
+				0BA00000000000000000010B /* Features/Brokerage/OAuthReconnectSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0B0000000000000000000801 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0B4A00000000000000000001 /* Shared/LiveActivities/LiveActivityModels.swift in Sources */,
+				0B4A00000000000000000002 /* Shared/LiveActivities/ActivityDesign.swift in Sources */,
+				0B4A00000000000000000003 /* Shared/LiveActivities/OrderActivityCard.swift in Sources */,
+				0B4A00000000000000000004 /* Shared/LiveActivities/SessionActivityCard.swift in Sources */,
+				0B4A00000000000000000005 /* Shared/LiveActivities/VicuDeepLink.swift in Sources */,
+				0B4A0000000000000000000B /* Widgets/VicuLiveActivitiesBundle.swift in Sources */,
+				0B4A0000000000000000000C /* Widgets/OrderActivityWidget.swift in Sources */,
+				0B4A0000000000000000000D /* Widgets/SessionActivityWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0C0FA0000000000000000401 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C0000000000000000000101 /* vicuTests/PageCacheTests.swift in Sources */,
+				0C000000000000000000A101 /* vicuTests/SymbolBrandColorTests.swift in Sources */,
+				0C000000000000000000B101 /* vicuTests/HomeHoldingsSegmentsTests.swift in Sources */,
+				0C0000000000000000000102 /* vicuTests/AssetPositionSharePerformanceTests.swift in Sources */,
+				0C0F60000000000000000103 /* vicuTests/OrderDraftTests.swift in Sources */,
+				0C0F80000000000000000101 /* vicuTests/FinancialChartEngineTests.swift in Sources */,
+				0C0F90000000000000000101 /* vicuTests/PortfolioIntelligenceTests.swift in Sources */,
+				0D2000000000000000000105 /* vicuTests/VicuAssistantTests.swift in Sources */,
+				0D100000000000000000010B /* vicuTests/InvestmentThemesTests.swift in Sources */,
+				0D3000000000000000000116 /* vicuTests/SignalIntervalTests.swift in Sources */,
+				0D1000000000000000000704 /* vicuTests/ThemeShareTests.swift in Sources */,
+				0C0FA1000000000000000101 /* vicuTests/MarketSearchEngineTests.swift in Sources */,
+				0C0FA1999900000000000101 /* vicuTests/WatchlistsStoreTests.swift in Sources */,
+				0C0FA10000000000000001B1 /* vicuTests/MarketSearchServerTests.swift in Sources */,
+				0C0FB1000000000000000101 /* vicuTests/AssetDetailStoreTests.swift in Sources */,
+				0B5A0000000000000000000E /* vicuTests/LiveActivityTests.swift in Sources */,
+				0B7A00000000000000000006 /* vicuTests/NotificationTests.swift in Sources */,
+				0B9A00000000000000000005 /* vicuTests/RequestSigningTests.swift in Sources */,
+				0BA00000000000000000010D /* vicuTests/BrokerAbstractionTests.swift in Sources */,
+				0AF5A00000000000000001A4 /* vicuTests/OptionStrategyTests.swift in Sources */,
+				0ADE70000000000000000109 /* vicuTests/DevToolkitAccessTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0B0000000000000000000902 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0B0000000000000000000601 /* VicuLiveActivities */;
+			targetProxy = 0B0000000000000000000901 /* PBXContainerItemProxy */;
+		};
+		0C0FA0000000000000000901 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0A0000000000000000000901 /* vicu */;
+			targetProxy = 0C0FA0000000000000000801 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0A0000000000000000000A01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		0A0000000000000000000A02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		0A0000000000000000000A03 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0A0F99000000000000000001 /* Config/Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconDev;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = vicu.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = NM7W76U4M4;
+				ENABLE_PREVIEWS = YES;
+				ENTITLEMENTS_REQUIRED = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = AppIcon.icon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Vicu Dev";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "vicu can use Face ID to protect Alpaca credentials stored on this device.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "vicu saves generated position share images to your photo library when you choose Save.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.starriv.vicu;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0A0000000000000000000A04 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0A0F99000000000000000002 /* Config/Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = vicu.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = NM7W76U4M4;
+				ENABLE_PREVIEWS = YES;
+				ENTITLEMENTS_REQUIRED = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = "AppIconDev.icon DevToolkitModels.swift DevToolkitLogin.swift DevToolkitEndpoints.swift DevToolkitHeaders.swift";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Vicu;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "vicu can use Face ID to protect Alpaca credentials stored on this device.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "vicu saves generated position share images to your photo library when you choose Save.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.starriv.vicu;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		0B0000000000000000000A01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = NM7W76U4M4;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Widgets/VicuLiveActivities-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.starriv.vicu.liveactivities;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0B0000000000000000000A02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = NM7W76U4M4;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Widgets/VicuLiveActivities-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.starriv.vicu.liveactivities;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		0C0FA0000000000000000B01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = NM7W76U4M4;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.starriv.vicuTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/vicu.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/vicu";
+			};
+			name = Debug;
+		};
+		0C0FA0000000000000000B02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = NM7W76U4M4;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.starriv.vicuTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/vicu.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/vicu";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0A0000000000000000000701 /* Build configuration list for PBXProject "vicu" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A0000000000000000000A01 /* Debug */,
+				0A0000000000000000000A02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0A0000000000000000000702 /* Build configuration list for PBXNativeTarget "vicu" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A0000000000000000000A03 /* Debug */,
+				0A0000000000000000000A04 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0B0000000000000000000701 /* Build configuration list for PBXNativeTarget "VicuLiveActivities" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0B0000000000000000000A01 /* Debug */,
+				0B0000000000000000000A02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0C0FA0000000000000000701 /* Build configuration list for PBXNativeTarget "vicuTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0C0FA0000000000000000B01 /* Debug */,
+				0C0FA0000000000000000B02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0A0000000000000000000370 /* XCRemoteSwiftPackageReference "RxSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ReactiveX/RxSwift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.10.2;
+			};
+		};
+		0A0F40000000000000000371 /* XCRemoteSwiftPackageReference "Nuke" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kean/Nuke.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0A0000000000000000000270 /* RxSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A0000000000000000000370 /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxSwift;
+		};
+		0A0F40000000000000000271 /* Nuke */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A0F40000000000000000371 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = Nuke;
+		};
+		0A0F40000000000000000272 /* NukeUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0A0F40000000000000000371 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = NukeUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 0A0000000000000000000901 /* Project object */;
+}

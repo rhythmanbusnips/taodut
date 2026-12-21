@@ -1,0 +1,424 @@
+import Foundation
+import Observation
+import RxSwift
+
+@MainActor
+@Observable
+final class AppModel: AssetDetailServicing {
+    var selectedTab: AppTab = .home
+    var pendingOrdersListRequest: OrdersListRequest?
+    var pendingOrderDetailRequest: OrderDetailNavigationRequest?
+    var environment: TradeEnvironment = .live {
+        didSet {
+            services.configurationStore.setValue(environment, for: AppConfigurationKeys.App.tradeEnvironment)
+        }
+    }
+    var hasCredentials = false
+    var isCredentialBootstrapComplete = false {
+        didSet {
+            if !oldValue, isCredentialBootstrapComplete { openPendingLaunchRoute() }
+        }
+    }
+    @ObservationIgnored var pendingLaunchRoute: PendingLaunchRoute?
+    var credentialsStatus: CredentialsStatus = .missing
+    var connectionDiagnostics: ConnectionDiagnostics?
+    var vicuSession: VicuSession? {
+        didSet {
+            if oldValue?.userID != vicuSession?.userID || oldValue?.accountType != vicuSession?.accountType {
+                isConfirmingSignOut = false
+                if let challenge = emailChallenge, challenge.owner != vicuSession?.userID {
+                    emailChallenge = nil
+                }
+            }
+            if let vicuSession { rememberPasskeyLogin(for: vicuSession) }
+        }
+    }
+    private var lastSessionHadPasskey = false
+    var activeAccountContext: ActiveAccountContext?
+    var expiredOAuthIdentity: VicuLinkedIdentity?
+    var oauthReconnectPrompt: OAuthReconnectPrompt?
+    var accessSheet: AccountRoute?
+    var showsBrokerManager = false
+    var accountNotice: String?
+    var pendingEmailLink: EmailSignInLink?
+    var pendingEmailLinkNonce = UUID()
+    var showInvalidEmailLink = false
+    var authProviders: VicuAuthProvidersConfig = .unavailable
+    @ObservationIgnored private var refreshingAuthProviders = false
+    var emailChallenge: EmailChallenge? {
+        didSet {
+            pendingEmailLink = nil
+            let key = AppConfigurationKeys.Auth.emailChallenge
+            if let emailChallenge {
+                services.configurationStore.setValue(emailChallenge, for: key)
+            } else {
+                services.configurationStore.removeValue(for: key)
+            }
+        }
+    }
+    var brokerConnectPrompt: BrokerConnectPrompt?
+    var paperAccountConnectedPrompt: PaperAccountConnectedPrompt?
+    @ObservationIgnored var pendingPaperAccountPrompt: PaperAccountConnectedPrompt?
+    @ObservationIgnored var isRenewingGuestSession = false
+    @ObservationIgnored var needsGuestRenewal = false
+    @ObservationIgnored var lastGuestRenewalAttemptAt: Date?
+    var isConfirmingSignOut = false
+    var isSigningOut = false
+    var isStartingGuestSession = false
+    var isOAuthAuthorizing = false {
+        didSet {
+            if oldValue, !isOAuthAuthorizing { resumeDeferredGuestRenewal() }
+        }
+    }
+
+    var appearanceMode: AppearanceMode = .system {
+        didSet {
+            services.configurationStore.setValue(appearanceMode, for: AppConfigurationKeys.App.appearanceMode)
+        }
+    }
+    var appLanguage: AppLanguage = .system {
+        didSet {
+            services.configurationStore.setValue(appLanguage, for: AppConfigurationKeys.App.appLanguage)
+        }
+    }
+    var notificationPreferences: AppNotificationPreferences = .default {
+        didSet {
+            notificationPreferences.save(to: services.configurationStore)
+        }
+    }
+    var liveActivitySettings: LiveActivitySettings = .default {
+        didSet {
+            liveActivitySettings.save(to: services.configurationStore)
+            Task { @MainActor [weak self] in
+                await self?.liveActivities.settingsDidChange()
+            }
+        }
+    }
+    var pendingCancellationOrderID: String?
+    var logoDevAPIKey: String = "" {
+        didSet {
+            services.configurationStore.setValue(logoDevAPIKey, for: AppConfigurationKeys.Integrations.logoDevAPIKey)
+        }
+    }
+    var isLogoDevEnabled = false {
+        didSet {
+            services.configurationStore.setValue(
+                isLogoDevEnabled,
+                for: AppConfigurationKeys.Integrations.isLogoDevEnabled
+            )
+        }
+    }
+    var showsChartTradeMarkers = true {
+        didSet {
+            services.configurationStore.setValue(
+                showsChartTradeMarkers,
+                for: AppConfigurationKeys.Chart.showsTradeMarkers
+            )
+        }
+    }
+    var showsChartSignalMarkers = true {
+        didSet {
+            services.configurationStore.setValue(
+                showsChartSignalMarkers,
+                for: AppConfigurationKeys.Chart.showsSignalMarkers
+            )
+        }
+    }
+    var allowsFractionalShares = true {
+        didSet {
+            services.configurationStore.setValue(
+                allowsFractionalShares,
+                for: AppConfigurationKeys.Trading.allowsFractionalShares
+            )
+        }
+    }
+    var brokerPrecisions: [BrokerProvider: BrokerPrecision] = BrokerPrecision.defaultMap
+    var cachedMarketOverview: MarketOverview?
+    var isMarketOverviewFromStaleCache = false
+    var themeCatalog: [InvestmentTheme] = []
+    var themeQuotes: [String: VersionedThemeQuote] = [:]
+    var investmentThemesUpdatedAt: Date?
+    var isLoadingInvestmentThemes = false
+    var hasLoadedInvestmentThemes = false
+    var investmentThemesError: String?
+    var themeDetailRecords: [String: ThemeDetailRecord] = [:]
+    var cloudMarketPulse: CloudMarketPulse?
+    var cloudMarketPulseUpdatedAt: Date?
+    var cloudMarketTemperature: CloudMarketTemperature?
+    var cloudMarketTemperatureUpdatedAt: Date?
+    var cloudThemeBriefsBySlug: [String: CloudThemeBrief] = [:]
+    var stockInsightsBySymbol: [String: CloudStockInsight] = [:]
+    @ObservationIgnored var stockInsightOrder: [String] = []
+    @ObservationIgnored var stockInsightFetchedAtBySymbol: [String: Date] = [:]
+    @ObservationIgnored var stockInsightRefreshingSymbols: Set<String> = []
+    var pageCacheScopeID: String?
+    var portfolio = PortfolioState()
+    let watchlistsStore = WatchlistsStore()
+    let accountStore = AccountStore()
+    var lastError: String?
+    var credentialMessage: String?
+
+    @ObservationIgnored let services: AppServices
+    @ObservationIgnored let brokerRuntime: BrokerRuntime
+    @ObservationIgnored let marketCacheQueue = DispatchQueue(label: "vicu.market-page-cache", qos: .utility)
+    var cachedMarketOverviewAt: Date?
+    @ObservationIgnored var inFlightMarketOverviewTask: Task<MarketOverview, Error>?
+    @ObservationIgnored var inFlightThemesTask: Task<InvestmentThemeList, Error>?
+    var liveTopics: Set<String> = []
+    @ObservationIgnored var topicFollows: [String: TopicFollow] = [:]
+    @ObservationIgnored var lastTopicFollowSessionUserID: String?
+    @ObservationIgnored var themeCatalogRefreshRequestedFor: [String]?
+    @ObservationIgnored var themeDetailRefreshRequestedFor: [String: [String]] = [:]
+    @ObservationIgnored var themeDetailFetchedAtBySlug: [String: Date] = [:]
+    @ObservationIgnored var inFlightThemeDetailTasks: [String: Task<InvestmentThemeDetail, Error>] = [:]
+    @ObservationIgnored var inFlightStockInsightTasks: [String: Task<StockInsightFetch, Error>] = [:]
+    @ObservationIgnored var inFlightMarketPulseTask: Task<CloudMarketPulse?, Error>?
+    @ObservationIgnored var inFlightMarketTemperatureTask: Task<CloudMarketTemperature?, Error>?
+    @ObservationIgnored var marketIntelGeneration = 0
+    @ObservationIgnored var portfolioHistoryTask: Task<Void, Never>?
+    @ObservationIgnored let assetCache = MarketAssetCache()
+    @ObservationIgnored let searchCache = SearchDataCache()
+    @ObservationIgnored let newsCache = NewsDataCache()
+    @ObservationIgnored let optionCache = OptionDataCache()
+    @ObservationIgnored var symbolOrdersCache: [String: TimedCacheEntry<[AlpacaOrder]>] = [:]
+    @ObservationIgnored let symbolOrdersCacheTTL: TimeInterval = 60
+    static let symbolOrdersFetchLimit = 500
+    @ObservationIgnored var resolvedCompanyNameCache: [String: String] = [:]
+    @ObservationIgnored var credentialOperationGeneration = 0
+    @ObservationIgnored lazy var liveActivities: LiveActivityCoordinator = LiveActivityCoordinator(app: self)
+
+    init(services: AppServices = .live) {
+        self.services = services
+        self.brokerRuntime = BrokerRuntime(catalog: services.brokers, core: services.brokerCore)
+        let configurationStore = services.configurationStore
+        self.environment = configurationStore.value(for: AppConfigurationKeys.App.tradeEnvironment)
+        self.appearanceMode = configurationStore.value(for: AppConfigurationKeys.App.appearanceMode)
+        self.appLanguage = configurationStore.value(for: AppConfigurationKeys.App.appLanguage)
+        self.logoDevAPIKey = configurationStore.value(for: AppConfigurationKeys.Integrations.logoDevAPIKey)
+        self.isLogoDevEnabled = configurationStore.value(for: AppConfigurationKeys.Integrations.isLogoDevEnabled)
+        self.showsChartTradeMarkers = configurationStore.value(for: AppConfigurationKeys.Chart.showsTradeMarkers)
+        self.showsChartSignalMarkers = configurationStore.value(for: AppConfigurationKeys.Chart.showsSignalMarkers)
+        self.allowsFractionalShares = configurationStore.value(for: AppConfigurationKeys.Trading.allowsFractionalShares)
+        self.brokerPrecisions = Self.loadBrokerPrecisions(from: configurationStore)
+        self.notificationPreferences = AppNotificationPreferences.load(from: configurationStore)
+        self.liveActivitySettings = LiveActivitySettings.load(from: configurationStore)
+        self.authProviders = configurationStore.value(for: AppConfigurationKeys.Auth.authProviders)
+        self.lastSessionHadPasskey = configurationStore.value(for: AppConfigurationKeys.Auth.lastSessionHadPasskey)
+        self.vicuSession = try? services.vicuSessionStore.load()
+        if let vicuSession { rememberPasskeyLogin(for: vicuSession) }
+        if let challenge = configurationStore.value(for: AppConfigurationKeys.Auth.emailChallenge) {
+            if challenge.isValid(for: vicuSession?.userID, at: services.sessionCoordinator.signer.clock.serverNow()) {
+                self.emailChallenge = challenge
+            } else {
+                configurationStore.removeValue(for: AppConfigurationKeys.Auth.emailChallenge)
+            }
+        }
+        let initialResolution = AccountContextResolver.resolve(
+            environment: self.environment,
+            session: self.vicuSession
+        )
+        AppPrecision.update(
+            activeProvider: initialResolution.context?.brokerProvider,
+            precisions: self.brokerPrecisions,
+            ownerID: ObjectIdentifier(self)
+        )
+        self.brokerRuntime.setPrecision(
+            self.brokerPrecisions[initialResolution.context?.brokerProvider ?? .alpaca]
+                ?? BrokerPrecision.defaultPrecision(for: initialResolution.context?.brokerProvider)
+        )
+
+        if let notificationCenter = services.appNotifier as? AppNotificationCenter {
+            notificationCenter.setResponseHandler { [weak self] route in
+                self?.handleNotificationRoute(route)
+            }
+        }
+
+        services.sessionCoordinator.setHandlers(.init(
+            invalidated: { [weak self] in
+                Task { @MainActor [weak self] in
+                    await self?.handleServerSessionInvalidated()
+                }
+            },
+            restriction: { [weak self] session, requirement in
+                Task { @MainActor [weak self] in
+                    guard let self, self.vicuSession?.userID == session.userID else { return }
+                    if let requirement {
+                        let trimmed = requirement.trimmingCharacters(in: .whitespacesAndNewlines)
+                        let locale = self.appLanguage.locale
+                        if let tier = VicuMembershipTier(rawValue: trimmed.lowercased()) {
+                            self.accountNotice = L10n.string("acct.required", locale: locale) + " " + tier.displayTitle(locale: locale)
+                        } else {
+                            self.accountNotice = L10n.string("acct.upgradeRequired", locale: locale)
+                        }
+                    } else if let current = await self.services.sessionCoordinator.currentSession(), current.userID == session.userID,
+                              current.profile.status == session.profile.status {
+                        await self.applyRefreshedSession(current)
+                    }
+                }
+            },
+            registrationRequired: { [weak self] in
+                Task { @MainActor [weak self] in
+                    guard let self, self.accessSheet == nil, !self.isOAuthAuthorizing else { return }
+                    self.requireRegisteredAccount()
+                }
+            },
+            refreshed: { [weak self] in
+                Task { @MainActor [weak self] in
+                    await self?.refreshVicuUserSessionSilently()
+                }
+            },
+            oauthReconnect: { [weak self] env, identityID in
+                Task { @MainActor [weak self] in
+                    self?.handleServerOAuthReconnectRequired(environment: env, identityID: identityID)
+                }
+            }
+        ))
+    }
+
+    var canOfferPasskeyLogin: Bool {
+        vicuSession == nil && lastSessionHadPasskey && authProviders.passkeyEnabled
+    }
+
+    func rememberPasskeyLogin(for session: VicuSession?) {
+        let eligible = session?.ready == true && session?.hasPasskey == true
+        guard lastSessionHadPasskey != eligible else { return }
+        lastSessionHadPasskey = eligible
+        services.configurationStore.setValue(eligible, for: AppConfigurationKeys.Auth.lastSessionHadPasskey)
+    }
+
+    var canUseAlpacaAPI: Bool {
+        hasCredentials && credentialsStatus.isConnected
+    }
+
+    var isCurrentAccountOAuthAuthorized: Bool {
+        activeAccountContext != nil
+    }
+
+    func isBrokerFeatureEnabled(_ feature: BrokerFeature) -> Bool {
+        brokerRuntime.isEnabled(feature)
+    }
+
+    var credentialGateState: CredentialGateState {
+        guard isCredentialBootstrapComplete else {
+            return .loading
+        }
+
+        guard let session = vicuSession else { return .requiresCredentials }
+        if session.profile.status == .disabled { return .disabled }
+        if session.requiresActivation { return .requiresActivation }
+        return .unlocked
+    }
+
+    var trimmedLogoDevAPIKey: String {
+        logoDevAPIKey.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    func reloadPersistedSessionPreservingInMemory() {
+        do {
+            vicuSession = try services.vicuSessionStore.load()
+        } catch KeychainError.invalidData {
+            try? services.vicuSessionStore.clear()
+            vicuSession = nil
+            setCredentialMessage(L10n.API.sessionExpired(locale: appLanguage.locale))
+        } catch {
+            return
+        }
+    }
+
+    var preferredLocale: Locale {
+        appLanguage.locale
+    }
+
+    var activeBrokerPrecision: BrokerPrecision {
+        let provider = activeAccountContext?.brokerProvider ?? .alpaca
+        return brokerPrecisions[provider] ?? BrokerPrecision.defaultPrecision(for: provider)
+    }
+
+    func precision(for provider: BrokerProvider?) -> BrokerPrecision {
+        let resolved = provider ?? activeAccountContext?.brokerProvider ?? .alpaca
+        return brokerPrecisions[resolved] ?? BrokerPrecision.defaultPrecision(for: resolved)
+    }
+
+    deinit {
+        AppPrecision.resetIfOwned(by: ObjectIdentifier(self))
+    }
+
+    func syncActiveBrokerPrecision() {
+        AppPrecision.update(
+            activeProvider: activeAccountContext?.brokerProvider,
+            precisions: brokerPrecisions,
+            ownerID: ObjectIdentifier(self)
+        )
+        brokerRuntime.setPrecision(activeBrokerPrecision)
+    }
+
+    func applyBrokerPrecisions(_ remote: [BrokerProvider: BrokerPrecision]) {
+        guard !remote.isEmpty else {
+            return
+        }
+        var next = brokerPrecisions
+        var changed = false
+        for (provider, rule) in remote {
+            let normalized = rule.normalized()
+            if next[provider] != normalized {
+                next[provider] = normalized
+                changed = true
+            }
+        }
+        guard changed else {
+            return
+        }
+        brokerPrecisions = next
+        persistBrokerPrecisions(next)
+        syncActiveBrokerPrecision()
+    }
+
+    func applyBrokerPrecision(_ rule: BrokerPrecision, for provider: BrokerProvider) {
+        applyBrokerPrecisions([provider: rule])
+    }
+
+    func refreshBrokerPrecisions() async {
+        guard canBrowseMarkets else {
+            return
+        }
+        if let fetched = try? await services.brokerage.getBrokerPrecisions(), !fetched.isEmpty {
+            applyBrokerPrecisions(fetched)
+        }
+    }
+
+    var currentEmailChallenge: EmailChallenge? {
+        guard let emailChallenge, emailChallenge.isValid(
+            for: vicuSession?.userID, at: services.sessionCoordinator.signer.clock.serverNow()
+        ) else { return nil }
+        return emailChallenge
+    }
+
+    func refreshAuthProviders() async {
+        guard !refreshingAuthProviders else { return }
+        refreshingAuthProviders = true
+        defer { refreshingAuthProviders = false }
+        guard let fetched = try? await services.vicuAuth.fetchAuthProviders(),
+              fetched != authProviders else { return }
+        authProviders = fetched
+        services.configurationStore.setValue(fetched, for: AppConfigurationKeys.Auth.authProviders)
+    }
+
+    private static func loadBrokerPrecisions(from store: any AppConfigurationStoring) -> [BrokerProvider: BrokerPrecision] {
+        let stored = store.value(for: AppConfigurationKeys.Trading.brokerPrecisions)
+        var merged = BrokerPrecision.defaultMap
+        for (rawProvider, rule) in stored {
+            if let provider = BrokerProvider(rawValue: rawProvider) {
+                merged[provider] = rule.normalized()
+            }
+        }
+        return merged
+    }
+
+    private func persistBrokerPrecisions(_ map: [BrokerProvider: BrokerPrecision]) {
+        var raw: [String: BrokerPrecision] = [:]
+        for (provider, rule) in map {
+            raw[provider.rawValue] = rule.normalized()
+        }
+        services.configurationStore.setValue(raw, for: AppConfigurationKeys.Trading.brokerPrecisions)
+    }
+}

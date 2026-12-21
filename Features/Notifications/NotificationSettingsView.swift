@@ -1,0 +1,132 @@
+import ActivityKit
+import SwiftUI
+import UIKit
+import UserNotifications
+
+struct NotificationSettingsView: View {
+    @Environment(AppModel.self) private var app
+    @State private var notificationAuthStatus: UNAuthorizationStatus = .authorized
+    @State private var liveActivitiesAvailable = true
+
+    var body: some View {
+        @Bindable var app = app
+
+        BasicLayout(L10n.NotificationSettings.title, titleDisplayMode: .inline, style: .form) {
+            Section {
+                Toggle(isOn: $app.notificationPreferences.isEnabled) {
+                    AppSettingsRow(
+                        title: L10n.NotificationSettings.allowNotifications,
+                        systemImage: AppIcon.Settings.notifications,
+                        badgeColor: .red
+                    )
+                }
+
+                Toggle(isOn: $app.notificationPreferences.tradeOrderSubmittedNotificationsEnabled) {
+                    AppSettingsRow(
+                        title: L10n.NotificationSettings.tradeOrderSubmitted,
+                        systemImage: AppIcon.Settings.tradeNotifications,
+                        badgeColor: .blue
+                    )
+                }
+                .disabled(!app.notificationPreferences.isEnabled)
+                .opacity(app.notificationPreferences.isEnabled ? 1 : 0.55)
+
+                #if DEBUG
+                NavigationLink {
+                    NotificationPreviewView()
+                } label: {
+                    Text(L10n.NotificationSettings.preview)
+                }
+                #endif
+            } footer: {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(L10n.NotificationSettings.footer)
+
+                    if notificationAuthStatus == .denied {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Label {
+                                Text(L10n.NotificationSettings.permissionDenied)
+                            } icon: {
+                                Image(systemName: "exclamationmark.triangle.fill")
+                            }
+                            .foregroundStyle(AppTheme.ColorToken.warning)
+
+                            Button(L10n.AssetPositionShare.openSettings(locale: app.appLanguage.locale)) {
+                                if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
+                                    UIApplication.shared.open(settingsURL)
+                                }
+                            }
+                            .font(.footnote.weight(.semibold))
+                            .tint(AppTheme.ColorToken.brandText)
+                        }
+                    }
+                }
+            }
+
+            Section {
+                Toggle(isOn: $app.liveActivitySettings.isEnabled) {
+                    AppSettingsRow(
+                        title: L10n.LiveActivity.settingsEnabled,
+                        systemImage: "lock.rectangle.stack.fill",
+                        badgeColor: .indigo
+                    )
+                }
+
+                Toggle(isOn: $app.liveActivitySettings.orderCardEnabled) {
+                    AppSettingsRow(
+                        title: L10n.LiveActivity.settingsOrderCard,
+                        systemImage: "list.bullet.rectangle",
+                        badgeColor: .blue
+                    )
+                }
+                .disabled(!app.liveActivitySettings.isEnabled)
+                .opacity(app.liveActivitySettings.isEnabled ? 1 : 0.55)
+
+                Toggle(isOn: $app.liveActivitySettings.sessionCardEnabled) {
+                    AppSettingsRow(
+                        title: L10n.LiveActivity.settingsSessionCard,
+                        systemImage: "clock.badge.checkmark",
+                        badgeColor: .teal
+                    )
+                }
+                .disabled(!app.liveActivitySettings.isEnabled)
+                .opacity(app.liveActivitySettings.isEnabled ? 1 : 0.55)
+
+                #if DEBUG
+                NavigationLink {
+                    LiveActivityPreviewView()
+                } label: {
+                    Text(L10n.LiveActivity.settingsPreview)
+                }
+                #endif
+            } header: {
+                Text(L10n.LiveActivity.settingsTitle)
+            } footer: {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(L10n.LiveActivity.settingsFooter)
+
+                    if !liveActivitiesAvailable {
+                        Label {
+                            Text(L10n.LiveActivity.settingsSystemDisabled)
+                        } icon: {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                        }
+                        .foregroundStyle(AppTheme.ColorToken.warning)
+                    }
+                }
+            }
+        }
+        .tint(.green)
+        .task {
+            notificationAuthStatus = await app.services.appNotifier.authorizationStatus()
+            liveActivitiesAvailable = ActivityAuthorizationInfo().areActivitiesEnabled
+        }
+    }
+}
+
+#Preview {
+    NavigationStack {
+        NotificationSettingsView()
+            .environment(AppModel())
+    }
+}

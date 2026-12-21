@@ -1,0 +1,151 @@
+import SwiftUI
+
+struct MoreView: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.locale) private var locale
+
+    private var notificationsEnabledSummary: String {
+        let prefs = app.notificationPreferences
+        let hasActiveChannel = prefs.isEnabled && prefs.tradeOrderSubmittedNotificationsEnabled
+        return hasActiveChannel
+            ? L10n.More.notificationsOn(locale: locale)
+            : L10n.More.notificationsOff(locale: locale)
+    }
+
+    var body: some View {
+        List {
+            if app.isGuestSession {
+                guestSection
+            } else {
+                accountSections
+            }
+
+            Section {
+                if !app.isGuestSession {
+                    NavigationLink {
+                        NotificationSettingsView()
+                    } label: {
+                        AppSettingsRow(
+                            title: L10n.More.notificationsRowTitle,
+                            detail: notificationsEnabledSummary,
+                            systemImage: AppIcon.More.notifications,
+                            badgeColor: .red
+                        )
+                    }
+                }
+
+                NavigationLink {
+                    SettingsView()
+                } label: {
+                    AppSettingsRow(
+                        title: L10n.More.settingsRowTitle,
+                        detail: app.appearanceMode.titleText(locale: locale),
+                        systemImage: AppIcon.More.settings,
+                        badgeColor: .gray
+                    )
+                }
+            } header: {
+                Text(L10n.More.preferencesSection)
+            }
+        }
+        .listStyle(.insetGrouped)
+        .navigationTitle(L10n.More.title)
+        .navigationBarTitleDisplayMode(.large)
+        .task(id: app.vicuSession?.userID) {
+            if let user = app.vicuSession, user.profile.username == nil {
+                await app.refreshVicuUserSessionSilently()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var accountSections: some View {
+        if let user = app.vicuSession {
+            Section {
+                NavigationLink {
+                    AccountProfileView()
+                } label: {
+                    HStack(spacing: 14) {
+                        AppAccountAvatar(size: 48, iconSize: 44)
+                        Text(verbatim: user.accountTitle)
+                            .font(AppTypography.rowTitle)
+                            .monospacedDigit()
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                        Spacer()
+                        Text(verbatim: user.tier.displayTitle(locale: locale)).font(AppTypography.control)
+                    }.padding(.vertical, 6).accessibilityElement(children: .combine)
+                }
+            }
+            Section {
+                tradingAccountRows(user)
+                    .listRowInsets(EdgeInsets(top: 8, leading: 20, bottom: 8, trailing: 20))
+            } header: { Text(L10n.More.brokerageSection) }
+        }
+    }
+
+    @ViewBuilder
+    private func tradingAccountRows(_ user: VicuSession) -> some View {
+        let current = app.currentBrokerConnection
+        if let current {
+            NavigationLink {
+                if current.oauthConnected {
+                    AccountView()
+                } else {
+                    BrokerConnectionDetailView(snapshot: current)
+                }
+            } label: {
+                BrokerConnectionRow(identity: current)
+            }
+        }
+        if user.connections.count > 1 || (current == nil && !user.connections.isEmpty) {
+            Button { app.showsBrokerManager = true } label: {
+                HStack(spacing: 12) {
+                    BrokerActionLabel(
+                        title: current == nil ? "acct.chooseAccount" : "acct.switchAccount",
+                        systemImage: "arrow.left.arrow.right"
+                    )
+                    Spacer(minLength: 8)
+                    Text("acct.accountCount \(user.connections.count)")
+                        .font(AppTypography.rowMeta)
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
+                .accessibilityElement(children: .combine)
+            }
+            .buttonStyle(.plain)
+            .disabled(app.isOAuthAuthorizing)
+        }
+        Button { app.presentBrokerConnectSheet() } label: {
+            BrokerActionLabel(
+                title: user.connections.isEmpty ? "acct.connectAccount" : "acct.connectMore",
+                systemImage: "plus",
+                tint: AppTheme.ColorToken.brandText
+            )
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(app.isOAuthAuthorizing)
+    }
+
+    private var guestSection: some View {
+        Section {
+            LabeledContent {
+                if let username = app.vicuSession?.profile.username {
+                    Text(verbatim: username).monospacedDigit()
+                }
+            } label: {
+                Label("acct.guest", systemImage: "person.crop.circle")
+            }
+            Button("acct.enter") { app.accessSheet = .signIn }
+                .accessibilityIdentifier("acct.guestContinue")
+            Button(L10n.VicuOAuth.logoutAction, role: .destructive) { app.isConfirmingSignOut = true }
+        } footer: { Text("acct.keep") }
+    }
+}

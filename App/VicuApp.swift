@@ -1,0 +1,342 @@
+import SwiftUI
+
+@main
+enum AppEntry {
+    @MainActor
+    static func main() {
+        #if DEBUG
+        let environment = ProcessInfo.processInfo.environment
+        if environment["XCTestConfigurationFilePath"] != nil || environment["XCInjectBundleInto"] != nil {
+            UnitTestHostApp.main()
+            return
+        }
+        #endif
+        VicuApp.main()
+    }
+}
+
+#if DEBUG
+struct UnitTestHostApp: App {
+    var body: some Scene {
+        WindowGroup { Color.clear }
+    }
+}
+#endif
+
+struct VicuApp: App {
+    @State private var appModel = AppModel()
+    @State private var toastCenter = AppToastCenter()
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(appModel)
+                .environment(appModel.brokerRuntime)
+                .environment(toastCenter)
+                .task {
+                    AppImagePipeline.makeShared()
+                    RetiredAPIKeyCleanup.removeStoredKeys(configurationStore: appModel.services.configurationStore)
+                    DevToolkitStore.shared.attach(app: appModel, toastCenter: toastCenter)
+                    await appModel.bootstrap()
+                    #if DEBUG
+                    await DevLaunchLogin.runIfRequested(toastCenter: toastCenter)
+                    #endif
+                    if appModel.activeAccountContext == nil,
+                       appModel.vicuSession?.isGuest == false,
+                       appModel.vicuSession?.profile.status != .disabled {
+                        await appModel.refreshVicuUserSessionSilently()
+                    }
+                }
+        }
+    }
+}
+
+private struct RootView: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var displayedSelectedTab: AppTab?
+    @State private var ordersNavigationPath: [OrdersRoute] = []
+    @State private var marketsNavigationPath: [MarketsRoute] = []
+
+    private var root: some View {
+        @Bindable var app = app
+
+        return Group {
+            switch app.credentialGateState {
+            case .loading:
+                CredentialBootstrapView()
+            case .requiresCredentials:
+                BrokerOnboardingView()
+            case .requiresActivation:
+                AccountAccess(route: .activation, mandatory: true)
+            case .disabled:
+                ContentUnavailableView {
+                    Label("acct.disabled", systemImage: "person.crop.circle.badge.exclamationmark")
+                } actions: {
+                    Button(L10n.VicuOAuth.logoutAction) { app.isConfirmingSignOut = true }
+                }
+            case .unlocked:
+                appTabs(selection: $app.selectedTab)
+                    .id(app.pageCacheScopeID)
+            }
+        }
+    }
+
+    private var accountPresentation: some View {
+        @Bindable var app = app
+        return root
+        .modifier(AccountSignOutConfirmation())
+        .sheet(item: $app.accessSheet) { route in
+            AccountAccess(route: route)
+        }
+        .sheet(isPresented: $app.showsBrokerManager, onDismiss: {
+            app.flushPendingPaperAccountPrompt()
+        }) {
+            NavigationStack {
+                BrokerManager()
+                    .toolbar { ToolbarItem(placement: .topBarLeading) { AppSheetCloseButton(isDisabled: app.isOAuthAuthorizing) } }
+            }
+            .interactiveDismissDisabled(app.isOAuthAuthorizing)
+            .inAppWebSheet()
+        }
+        .alert("acct.membership", isPresented: Binding(get: { app.accountNotice != nil }, set: { if !$0 { app.accountNotice = nil } })) {
+            Button("acct.refresh") { Task { await app.refreshVicuUserSessionSilently() } }
+            Button("acct.cancel", role: .cancel) {}
+        } message: { Text(verbatim: app.accountNotice ?? "") }
+    }
+
+    private var brokerPresentation: some View {
+        accountPresentation
+        .sensoryFeedback(.success, trigger: app.vicuSession?.hasPasskey) { old, new in
+            old == false && new == true
+        }
+        .overlay {
+            AppToastOverlay()
+        }
+        .sheet(
+            item: Binding<OAuthReconnectPrompt?>(
+                get: { app.showsBrokerManager ? nil : app.oauthReconnectPrompt },
+                set: { nextValue in
+                    if nextValue == nil {
+                        app.dismissOAuthReconnectSheet()
+                    } else {
+                        app.oauthReconnectPrompt = nextValue
+                    }
+                }
+            ),
+            onDismiss: {
+                app.flushPendingPaperAccountPrompt()
+            }
+        ) { prompt in
+            BrokerConnectSheet(prompt: prompt)
+                .inAppWebSheet()
+        }
+        .sheet(
+            item: Binding<BrokerConnectPrompt?>(
+                get: { app.showsBrokerManager ? nil : app.brokerConnectPrompt },
+                set: { nextValue in
+                    if nextValue == nil {
+                        app.dismissBrokerConnectSheet()
+                    } else {
+                        app.brokerConnectPrompt = nextValue
+                    }
+                }
+            ),
+            onDismiss: {
+                app.flushPendingPaperAccountPrompt()
+            }
+        ) { _ in
+            BrokerConnectSheet()
+                .inAppWebSheet()
+        }
+        .sheet(
+            item: Binding<PaperAccountConnectedPrompt?>(
+                get: { app.paperAccountConnectedPrompt },
+                set: { nextValue in
+                    if nextValue == nil {
+                        app.dismissPaperAccountConnectedPrompt()
+                    } else {
+                        app.paperAccountConnectedPrompt = nextValue
+                    }
+                }
+            )
+        ) { prompt in
+            PaperAccountConnectedSheet(prompt: prompt)
+                .inAppWebSheet()
+        }
+    }
+
+    var body: some View {
+        brokerPresentation
+        .onChange(of: NavigationResetKey(owner: app.vicuSession?.userID, scope: app.pageCacheScopeID)) { old, new in
+            ordersNavigationPath = []
+            if old.owner == new.owner, new.owner != nil, case .asset(let symbol) = marketsNavigationPath.last {
+                marketsNavigationPath = [.asset(symbol: symbol)]
+            } else {
+                marketsNavigationPath = []
+            }
+        }
+        .alert("acct.linkUnavailable", isPresented: Binding(
+            get: { app.accessSheet == nil && app.showInvalidEmailLink },
+            set: { app.showInvalidEmailLink = $0 }
+        )) {
+            Button("acct.done", role: .cancel) {}
+        } message: {
+            Text("acct.useLatestMail")
+        }
+        .onOpenURL { url in
+            app.handleDeepLink(url)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .background:
+                app.services.vicuMarketStream.setSuspended(true)
+            case .active:
+                app.services.vicuMarketStream.setSuspended(false)
+                if app.isCredentialBootstrapComplete && !app.isOAuthAuthorizing {
+                    Task { await app.refreshAuthProviders() }
+                }
+                Task { @MainActor in
+                    if app.isCredentialBootstrapComplete {
+                        await app.liveActivities.sceneDidBecomeActive()
+                    }
+                    if app.activeAccountContext != nil {
+                        await app.refresh()
+                    } else if app.vicuSession?.isGuest == false, app.vicuSession?.profile.status != .disabled {
+                        await app.refreshVicuUserSessionSilently()
+                    }
+                }
+            case .inactive:
+                break
+            @unknown default:
+                break
+            }
+        }
+        .environment(\.locale, app.appLanguage.locale)
+        .preferredColorScheme(app.appearanceMode.colorScheme)
+        .onChange(of: app.appearanceMode) { _, mode in
+            DevToolkitWindowController.existing?.applyAppearance(mode)
+        }
+    }
+
+    private func appTabs(selection: Binding<AppTab>) -> some View {
+        let iconTab = displayedSelectedTab ?? selection.wrappedValue
+
+        return TabView(selection: selection) {
+            Tab(
+                L10n.Tab.home,
+                image: AppIcon.Tab.assetName(for: .home, isSelected: iconTab == .home),
+                value: AppTab.home
+            ) {
+                NavigationStack {
+                    HomeView()
+                }
+                .tint(.accentColor)
+            }
+
+            Tab(
+                L10n.Tab.markets,
+                image: AppIcon.Tab.assetName(for: .markets, isSelected: iconTab == .markets),
+                value: AppTab.markets
+            ) {
+                NavigationStack(path: $marketsNavigationPath) {
+                    MarketsView(navigationPath: $marketsNavigationPath)
+                }
+                .tint(.accentColor)
+            }
+
+            Tab(
+                L10n.Tab.orders,
+                image: AppIcon.Tab.assetName(for: .orders, isSelected: iconTab == .orders),
+                value: AppTab.orders
+            ) {
+                NavigationStack(path: $ordersNavigationPath) {
+                    OrdersView()
+                        .navigationDestination(for: OrdersRoute.self) { route in
+                            switch route {
+                            case .orderDetail(let request):
+                                OrderDetailView(orderID: request.orderID, symbol: request.symbol)
+                            }
+                        }
+                }
+                .tint(.accentColor)
+            }
+
+            Tab(
+                L10n.Tab.more,
+                image: AppIcon.Tab.assetName(for: .more, isSelected: iconTab == .more),
+                value: AppTab.more
+            ) {
+                NavigationStack {
+                    MoreView()
+                }
+                .tint(.accentColor)
+            }
+        }
+        .tint(.primary)
+        .task(id: app.selectedTab) {
+            let targetTab = app.selectedTab
+            guard let currentTab = displayedSelectedTab, !reduceMotion else {
+                displayedSelectedTab = targetTab
+                return
+            }
+            guard currentTab != targetTab else {
+                return
+            }
+            try? await Task.sleep(for: Self.tabIconSwapDelay)
+            guard !Task.isCancelled else {
+                return
+            }
+            displayedSelectedTab = targetTab
+        }
+        .task {
+            openPendingOrderDetail(app.pendingOrderDetailRequest)
+        }
+        .onChange(of: app.pendingOrderDetailRequest) { _, request in
+            openPendingOrderDetail(request)
+        }
+    }
+
+    private static let tabIconSwapDelay: Duration = .milliseconds(260)
+
+    private func openPendingOrderDetail(_ request: OrderDetailNavigationRequest?) {
+        guard let request else {
+            return
+        }
+        guard app.activeAccountContext != nil else {
+            app.consumeOrderDetailRequest(request)
+            return
+        }
+
+        if app.selectedTab != .orders {
+            app.selectedTab = .orders
+        }
+        ordersNavigationPath = [.orderDetail(request)]
+        app.consumeOrderDetailRequest(request)
+    }
+}
+
+private struct NavigationResetKey: Equatable {
+    let owner: String?
+    let scope: String?
+}
+
+private enum OrdersRoute: Hashable {
+    case orderDetail(OrderDetailNavigationRequest)
+}
+
+private struct CredentialBootstrapView: View {
+    var body: some View {
+        VStack(spacing: 12) {
+            ProgressView()
+                .controlSize(.regular)
+
+            Text(L10n.BrokerSettings.bootstrapLoading)
+                .font(AppTypography.detail)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(AppTheme.ColorToken.pageBackground.ignoresSafeArea())
+    }
+}
